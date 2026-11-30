@@ -662,7 +662,7 @@ td.xc-cell::after{content:" 📌";font-size:10.5px;font-weight:900;color:#B45309
 /* =====================================================================
  * 배포한 GAS 웹앱 URL (/exec 로 끝나야 함)
  * ===================================================================== */
-const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwNZ2LK2M7L_Eqtpi0bbL-PZ5N9t2-qcgNWjZDBPivCy68eXOKuNq9Fry7xaTLdNH4L/exec';
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyCzuMbGfIYaPT9q1-BzNVhb2BnHrb8a8F48-caLmvgpd-MYjYi_eshuOYnFLbLrGLR/exec';
 /* [v7.1 SPEED] 서버가 배치를 '4분 안쪽'에 확정 응답하도록 바뀌었습니다.
    기존 360초(6분) 대기는 실패한 요청을 6분씩 붙잡고 있었습니다 → 300초로 단축. */
 const TIMEOUT_MS = 300000;
@@ -3294,6 +3294,7 @@ loadExceptions(true);
 })();
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
@@ -7685,4 +7686,307 @@ loadExceptions(true);
   } catch (e) {}
 })();
 </script>
+<script>
+/* =====================================================================
+ * [v10.13] UI ADD-ON — ⑤ 발행 100% 복구 · 🔍 예외 이력 진단 · 🧹 이전 예외 지우기 · 🔗 3곳 저장소 점검/연결
+ *   · 기존 화면/스크립트/함수는 한 줄도 수정하지 않고 뒤에서 덧붙입니다(ADD-ONLY).
+ *   · 서버(Code.gs)의 v10.13 블록과 짝을 이룹니다.
+ * ===================================================================== */
+(function () {
+  'use strict';
 
+  function g(id) { return document.getElementById(id); }
+  function esc113(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function cm113() { var m = g('month'); return m ? m.value : ''; }
+  function num113(v) { return (v === null || v === undefined || v === '') ? '-' : (Math.round(Number(v) * 100) / 100).toLocaleString('ko-KR'); }
+  function won113(v) { return (v === null || v === undefined || v === '') ? '-' : Math.round(Number(v) || 0).toLocaleString('ko-KR') + '원'; }
+
+  function toast113(msg) {
+    try {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;' +
+        'background:#0B1B33;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;max-width:80vw;' +
+        'box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:pre-line;line-height:1.5';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 6000);
+    } catch (e) {}
+  }
+
+  async function call113(action, body) {
+    if (!window.api) throw new Error('화면이 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.');
+    return await window.api(action, body);
+  }
+  function refresh113() {
+    try { if (window.loadExceptions) window.loadExceptions(true); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------
+   * (1) E 단계 상단 도구 모음 — 🧹 지우기 · 🔍 진단 · 🔗 3곳 점검/연결
+   * ---------------------------------------------------------------- */
+  var lastStoreReport = null;
+
+  function ensureToolbar() {
+    var host = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (sec) {
+      if (host) return;
+      var noEl = sec.querySelector('.step-no');
+      if (noEl && noEl.textContent.trim() === 'E') host = sec.querySelector('.step-bd');
+    });
+    if (!host || g('v113Bar')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'v113Bar';
+    bar.style.cssText = 'margin:0 0 10px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;' +
+      'display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+    bar.innerHTML =
+      '<b style="font-size:13px">🛠 v10.13 예외 관리 도구</b>' +
+      '<button class="btn btn-ghost btn-sm" id="v113Clear" type="button" ' +
+        'title="이번 달 활성 예외를 전부 취소(고정 거래처 제외행은 보존)">🧹 이전 예외 지우기</button>' +
+      '<input id="v113DiagClient" type="text" placeholder="거래처명(비우면 전체)" ' +
+        'style="width:180px;font-family:inherit;font-size:12px;padding:6px 8px;border-radius:8px;border:1px solid #CBD5E1">' +
+      '<button class="btn btn-ghost btn-sm" id="v113Diag" type="button" ' +
+        'title="활성+취소+해소 전체 이력을 등록시각 역순으로 조회 (읽기 전용)">🔍 예외 이력 진단</button>' +
+      '<button class="btn btn-ghost btn-sm" id="v113Store" type="button" ' +
+        'title="고정 거래처 목록 · 예외조정 시트 · 예외발행거래처 명단의 어긋나는 곳을 찾아 채웁니다">🔗 3곳 저장소 점검/연결</button>' +
+      '<label style="font-size:11px;color:#334155;font-weight:700;display:flex;gap:4px;align-items:center">' +
+        '<input type="checkbox" id="v113ApplyMonth"> 매달 고정 거래처 자동 등록(당월 실제 예외 생성)</label>' +
+      '<span style="font-size:11px;color:#64748B">· 아래 리스트의 [✅ 100% 복구] 버튼으로 0%가 된 업체를 되살릴 수 있습니다</span>';
+    host.insertBefore(bar, host.firstChild);
+
+    var out = document.createElement('div');
+    out.id = 'v113Out';
+    host.insertBefore(out, bar.nextSibling);
+
+    g('v113Clear').onclick = async function () {
+      var b = g('v113Clear');
+      var month = cm113();
+      if (!month) { toast113('먼저 상단에서 집계월을 선택하세요.'); return; }
+      if (!window.confirm('🧹 이전 예외 지우기\n\n' + month + ' 의 활성 예외를 전부 [취소] 처리합니다.\n' +
+        '· 📌 고정 거래처의 "② 거래처 전체 제외"는 그대로 남깁니다.\n' +
+        '· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 지우지 않습니다.\n\n실행할까요?')) return;
+      b.disabled = true;
+      try {
+        var d = await call113('exceptions_clear_prev_v113', { month: month, confirm: true });
+        renderClear(d);
+        toast113(d.summary || '완료', 'ok');
+        refresh113();
+      } catch (e) { toast113(e.message); }
+      b.disabled = false;
+    };
+
+    g('v113Diag').onclick = async function () {
+      var b = g('v113Diag');
+      b.disabled = true;
+      try {
+        var d = await call113('exceptions_diag_v113', { clientName: (g('v113DiagClient').value || '').trim() });
+        renderDiag(d);
+        toast113(d.summary || '진단 완료');
+      } catch (e) { toast113(e.message); }
+      b.disabled = false;
+    };
+
+    g('v113Store').onclick = async function () {
+      var b = g('v113Store');
+      b.disabled = true;
+      try {
+        var month = cm113();
+        if (!lastStoreReport) {
+          var d = await call113('stores_sync_v113', { month: month });
+          lastStoreReport = d;
+          renderStore(d);
+          toast113(d.summary || '점검 완료');
+        } else {
+          if (!window.confirm('🔗 3곳 저장소 연결\n\n점검 결과에서 빠진 곳을 기존 등록 함수로 채웁니다(계산 결과 변화 없음).\n' +
+            (g('v113ApplyMonth') && g('v113ApplyMonth').checked ? '· [매달 자동 등록] 체크됨 → 이번 달 실제 예외도 생성(중복 시 자동 건너뜀).\n' : '') +
+            '\n실행할까요?')) { b.disabled = false; return; }
+          var d2 = await call113('stores_sync_v113', {
+            month: month, fix: true,
+            applyMonth: !!(g('v113ApplyMonth') && g('v113ApplyMonth').checked)
+          });
+          lastStoreReport = null;
+          renderStore(d2);
+          toast113(d2.summary || '연결 완료', 'ok');
+          refresh113();
+        }
+      } catch (e) { toast113(e.message); }
+      b.disabled = false;
+    };
+  }
+
+  function outBox113() {
+    var o = g('v113Out');
+    if (o) o.innerHTML = '';
+    return o;
+  }
+
+  function renderClear(d) {
+    var o = outBox113(); if (!o) return;
+    var h = '<div class="note ok" style="border:1px solid #A7E0BF;background:#E9F7EF;border-radius:10px;padding:10px">' +
+      '<b>🧹 ' + esc113(d.month) + ' 이전 예외 지우기 결과</b> — 취소 ' + num113(d.canceledCount) + '건 · 고정 거래처 보존 ' + num113(d.keptFixedCount) + '건';
+    if ((d.kept || []).length) h += '<div style="margin-top:4px">보존된 고정 거래처: ' + esc113(d.kept.join(', ')) + '</div>';
+    if ((d.canceled || []).length) {
+      h += '<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:12px"><thead><tr>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #A7E0BF">거래처</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #A7E0BF">유형</th></tr></thead><tbody>' +
+        d.canceled.map(function (x) {
+          return '<tr><td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.clientName) + '</td>' +
+                 '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.typeLabel) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    h += '</div>';
+    o.innerHTML = h;
+  }
+
+  function renderDiag(d) {
+    var o = outBox113(); if (!o) return;
+    var sc = d.storeCheck || {};
+    var h = '<div class="note info" style="border:1px solid #CBD5E1;background:#EEF4FF;border-radius:10px;padding:10px">' +
+      '<b>🔍 예외 이력 진단' + (d.clientName ? ' — ' + esc113(d.clientName) : ' (전체)') + '</b> · 지금 계산에 영향 주는 활성 예외 <b>' +
+      num113(d.activeSuppressCount) + '건</b> · 읽기 전용(아무것도 바뀌지 않음)' +
+      '<div style="margin-top:4px;font-size:12px">3곳 저장소: 📌 고정 거래처 [' + esc113(sc.fixedList || '-') + '] · ' +
+      '예외조정 시트 [' + esc113(sc.exceptionSheet || '-') + '] · 예외발행거래처 명단 [' + esc113(sc.excctRegistry || '-') + ']</div>';
+    if ((d.history || []).length) {
+      h += '<div style="max-height:280px;overflow:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:12px;background:#fff">' +
+        '<thead><tr>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">등록시각</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">집계월</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">유형</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">상태</th>' +
+        '<th style="text-align:right;padding:4px;border-bottom:1px solid #CBD5E1">수량</th>' +
+        '<th style="text-align:right;padding:4px;border-bottom:1px solid #CBD5E1">금액</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">지금영향</th>' +
+        '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">사유</th>' +
+        '</tr></thead><tbody>' +
+        d.history.map(function (x) {
+          var sup = x.suppressesNow;
+          return '<tr' + (sup ? ' style="background:#FDECEA"' : '') + '>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.registeredAt) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.month) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.typeLabel) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.status) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0;text-align:right">' + num113(x.qty) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0;text-align:right">' + won113(x.amount) + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + (sup ? '<b style="color:#B3261E">지금 발행을 막는 중</b>' : '-') + '</td>' +
+            '<td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(x.reason) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      h += '<div style="font-size:11px;color:#64748B;margin-top:4px">tip: 붉은 행(지금 발행을 막는 중)이 이 업체가 0%가 된 이유입니다. ' +
+        '등록 예외 리스트의 [✅ 100% 복구]를 누르면 이 행들이 전부 [취소] 처리되어 발행률이 100%로 돌아옵니다.</div>';
+    } else {
+      h += '<div style="margin-top:6px;font-size:12px">예외 이력이 없습니다.</div>';
+    }
+    h += '</div>';
+    o.innerHTML = h;
+  }
+
+  function renderStore(d) {
+    var o = outBox113(); if (!o) return;
+    var rep = d.report || {};
+    var h = '<div class="note info" style="border:1px solid #CBD5E1;background:#EEF4FF;border-radius:10px;padding:10px">' +
+      '<b>🔗 3곳 저장소 ' + (d.readOnly ? '점검(읽기 전용)' : '연결 결과') + '</b> — ' + esc113(rep.summary || '') +
+      '<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:12px;background:#fff">' +
+      '<thead><tr>' +
+      '<th style="text-align:left;padding:4px;border-bottom:1px solid #CBD5E1">거래처</th>' +
+      '<th style="text-align:center;padding:4px;border-bottom:1px solid #CBD5E1">📌 고정 목록</th>' +
+      '<th style="text-align:center;padding:4px;border-bottom:1px solid #CBD5E1">예외조정 시트</th>' +
+      '<th style="text-align:center;padding:4px;border-bottom:1px solid #CBD5E1">예외발행거래처 명단</th>' +
+      '</tr></thead><tbody>' +
+      (rep.rows || []).map(function (r) {
+        function mark(v) { return v ? '<span style="color:#0F7A3D;font-weight:800">O</span>' : '<span style="color:#B3261E;font-weight:800">X</span>'; }
+        return '<tr><td style="padding:4px;border-bottom:1px solid #E2E8F0">' + esc113(r.name) + '</td>' +
+          '<td style="padding:4px;border-bottom:1px solid #E2E8F0;text-align:center">' + mark(r.inFixed) + '</td>' +
+          '<td style="padding:4px;border-bottom:1px solid #E2E8F0;text-align:center">' + mark(r.inExceptionSheet) + '</td>' +
+          '<td style="padding:4px;border-bottom:1px solid #E2E8F0;text-align:center">' + mark(r.inExcctRegistry) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    if (!d.readOnly) {
+      h += '<div style="margin-top:4px;font-size:12px">추가된 곳 — 고정 목록 +' + num113(d.addedFixed) +
+        ' · 예외발행거래처 명단 +' + num113(d.addedRegistry) + ' · 당월 실제 예외 +' + num113(d.appliedMonth) + '</div>';
+    } else if ((rep.missingSheet || []).length || (rep.missingRegistry || []).length) {
+      h += '<div style="margin-top:4px;font-size:12px;color:#B45309">빈 곳이 있습니다. 같은 버튼을 한 번 더 누르면 [연결 실행]으로 채워집니다.</div>';
+    }
+    h += '</div>';
+    o.innerHTML = h;
+  }
+
+  /* ------------------------------------------------------------------
+   * (2) 등록 예외 리스트 행마다 [✅ 100% 복구] 버튼 추가
+   *     · v10.2 와 같은 '덧입힘' 방식 — 기존 렌더 코드는 무수정
+   * ---------------------------------------------------------------- */
+  function clientOfRowV113(tr, id) {
+    try {
+      var excs = (window.__v102Clients && window.__v102Clients.exceptions) || [];
+      var e = excs.filter(function (x) { return String(x.id) === String(id); })[0];
+      if (e && e.clientName) return e.clientName;
+    } catch (err) {}
+    try { if (tr.cells && tr.cells[1]) return tr.cells[1].textContent.trim(); } catch (err) {}
+    return '';
+  }
+
+  async function restoreV113(clientName) {
+    var month = cm113();
+    if (!window.confirm('✅ 발행 100% 복구 — ' + clientName + '\n\n' +
+      '이 거래처의 활성 예외를 전부 [취소] 처리해 발행률을 100%로 되돌립니다.\n' +
+      '· 기존 [취소] 버튼과 동일한 시트 기록 방식입니다(계산 엔진 변화 없음).\n' +
+      '· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 건드리지 않습니다.\n' +
+      '· 다른 달의 활성 예외도 있으면 함께 취소합니다(계산 엔진은 월 구분 없이 적용되므로).\n\n실행할까요?')) return;
+    var first = await call113('exceptions_restore_v113', { month: month, clientName: clientName });
+    if ((first.keptOtherMonths || []).length) {
+      if (window.confirm('다른 달(' + first.keptOtherMonths.map(function (x) { return x.month; }).join(', ') +
+        ')에도 활성 예외가 있습니다.\n100% 복구를 완성하려면 이 행들도 취소해야 합니다. 함께 취소할까요?')) {
+        first = await call113('exceptions_restore_v113', { month: month, clientName: clientName, includeOtherMonths: true });
+      }
+    }
+    toast113(first.summary || '복구 완료', 'ok');
+    refresh113();
+  }
+
+  function decorateRestoreV113() {
+    var host = g('exOut'); if (!host) return;
+    Array.prototype.forEach.call(host.querySelectorAll('button[data-exdel]'), function (delBtn) {
+      var tr = delBtn.closest('tr');
+      if (!tr || tr.getAttribute('data-v113restore')) return;
+      tr.setAttribute('data-v113restore', '1');
+      var client = clientOfRowV113(tr, delBtn.getAttribute('data-exdel'));
+      if (!client) return;
+      var b = document.createElement('button');
+      b.className = 'btn btn-ghost btn-sm';
+      b.type = 'button';
+      b.textContent = '✅ 100% 복구';
+      b.title = '이 거래처의 활성 예외를 전부 취소해 발행률 100%로 되돌립니다(해소·정산 이력 보존)';
+      b.style.marginRight = '4px';
+      delBtn.parentNode.insertBefore(b, delBtn);
+      b.onclick = async function () {
+        b.disabled = true;
+        try { await restoreV113(client); }
+        catch (e) { toast113(e.message); }
+        b.disabled = false;
+      };
+    });
+  }
+
+  ensureToolbar();
+  [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(ensureToolbar, ms); });
+
+  if (window.loadExceptions && !window.__v113ExWrapped) {
+    var _origLoad113 = window.loadExceptions;
+    window.loadExceptions = async function () {
+      var r = await _origLoad113.apply(this, arguments);
+      try { decorateRestoreV113(); } catch (e) {}
+      return r;
+    };
+    window.__v113ExWrapped = true;
+  }
+  try {
+    var exOut113 = g('exOut');
+    if (exOut113) {
+      new MutationObserver(function () { try { decorateRestoreV113(); } catch (e) {} })
+        .observe(exOut113, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+  setTimeout(function () { try { decorateRestoreV113(); } catch (e) {} }, 1200);
+})();
+</script>
