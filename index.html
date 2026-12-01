@@ -662,7 +662,7 @@ td.xc-cell::after{content:" 📌";font-size:10.5px;font-weight:900;color:#B45309
 /* =====================================================================
  * 배포한 GAS 웹앱 URL (/exec 로 끝나야 함)
  * ===================================================================== */
-const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwCX3iQBiBC_rcRtVHmJZF1prDh4EeHCJ-zmMCMeDZw7-emeC4tJGYL-yl1wuGBCgt8/exec';
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz37T5jOsvubCtXSc7scl9l4F1Y_BtM5bXXcr_HVZtueV3pKiYGBDcEnrsERv71nqBr/exec';
 /* [v7.1 SPEED] 서버가 배치를 '4분 안쪽'에 확정 응답하도록 바뀌었습니다.
    기존 360초(6분) 대기는 실패한 요청을 6분씩 붙잡고 있었습니다 → 300초로 단축. */
 const TIMEOUT_MS = 300000;
@@ -3294,6 +3294,7 @@ loadExceptions(true);
 })();
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
@@ -8418,6 +8419,312 @@ loadExceptions(true);
     var t115 = g('v113Out');
     if (t115) new MutationObserver(function () { try { fixDiagRows115(); } catch (e) {} })
       .observe(t115, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script>
+
+
+
+<!-- ============================================================================
+     [v10.16] 사용 매뉴얼 ADD-ONLY
+       · ① 공급받는자 종사업장번호(L열) 정정 안내
+       · ② ⑤ 발행 100% 복구 사용법 (리스트 [✅ 100% 복구] / 행 수정 패널 ⑤)
+       · ③ 🧹 이전 예외 지우기 사용법 (2단계 버튼 우측 / E 예외 관리 도구)
+       · ④ 목차(TOC) — 버튼을 누르면 해당 항목으로 바로 이동
+     · 기존 manualBody 내용은 그대로 두고, 이 블록만 '맨 위'에 붙습니다.
+     · 기존 화면/스크립트/함수/서버 코드는 한 줄도 수정·삭제하지 않았습니다.
+     ========================================================================== -->
+<style id="m16css">
+#manualBody [id]{scroll-margin-top:84px}
+.m16-wrap{border:2px solid #0B1B33;border-radius:14px;background:#FBFCFE;padding:14px 16px;margin:0 0 18px}
+.m16-wrap .m16-vis{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.m16-wrap .m16-ver{font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:#0B1B33;color:#fff}
+.m16-wrap .m16-new{font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:#FFF1D6;color:#8A4B08;border:1px solid #F2CF8B}
+.m16-wrap .m16-fix{font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:#FDECEA;color:#B3261E;border:1px solid #F3B7B1}
+.m16-wrap h4{margin:16px 0 6px;font-size:13px;font-weight:900;color:#0B1B33;border-left:4px solid #1E5EFF;padding-left:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m16-wrap h5{margin:12px 0 5px;font-size:12.4px;font-weight:900;color:#12294A}
+.m16-wrap p{margin:0 0 8px;font-size:12.2px;color:#334155;line-height:1.78}
+.m16-wrap table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 10px}
+.m16-wrap th{background:#F1F5F9;color:#334155;font-weight:900;padding:7px 9px;border:1px solid #E2E8F0;text-align:left}
+.m16-wrap td{padding:7px 9px;border:1px solid #E2E8F0;vertical-align:top;line-height:1.72}
+.m16-wrap ol,.m16-wrap ul{margin:6px 0 10px 18px;padding:0;font-size:12.2px;color:#334155;line-height:1.85}
+.m16-wrap code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:#EEF2F7;border-radius:4px;padding:1px 5px}
+.m16-ok{background:#E9F7EF;border:1px solid #A7E0BF;border-radius:10px;padding:9px 11px;font-size:12px;color:#0F5E30;font-weight:700;line-height:1.75;margin:0 0 8px}
+.m16-warn{background:#FFF7E8;border:1px solid #F2CF8B;border-radius:10px;padding:9px 11px;font-size:12px;color:#7C3A06;font-weight:700;line-height:1.75;margin:0 0 8px}
+.m16-err{background:#FDECEA;border:1px solid #F3B7B1;border-radius:10px;padding:9px 11px;font-size:12px;color:#8E1B14;font-weight:700;line-height:1.75;margin:0 0 8px}
+.m16-toc{border:1px solid #CBD5E1;border-radius:12px;background:#F8FAFC;padding:10px 12px;margin:0 0 12px}
+.m16-toc b{font-size:12.4px;color:#0B1B33;display:block;margin:0 0 8px}
+.m16-toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:6px}
+.m16-toc button{font-family:inherit;font-size:11.8px;font-weight:800;text-align:left;cursor:pointer;
+  padding:8px 10px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;color:#1E293B;
+  display:flex;align-items:center;gap:6px;transition:all .14s}
+.m16-toc button:hover{border-color:#1E5EFF;background:#EEF4FF;color:#1D4ED8;transform:translateY(-1px)}
+.m16-toc button .n{display:inline-block;min-width:16px;text-align:center;font-size:10.5px;font-weight:900;
+  background:#E2E8F0;color:#334155;border-radius:999px;padding:1px 5px}
+.m16-back{font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;padding:2px 8px;border-radius:999px;
+  border:1px solid #CBD5E1;background:#fff;color:#475569}
+.m16-back:hover{border-color:#1E5EFF;color:#1D4ED8}
+.m16-hit{outline:3px solid #1E5EFF;outline-offset:4px;border-radius:10px}
+.m16-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;background:#0B1B33;color:#fff;
+  padding:10px 16px;border-radius:10px;font-size:12.5px;max-width:80vw;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  white-space:pre-line;line-height:1.5;font-weight:700}
+.m16-step{display:flex;gap:9px;align-items:flex-start;margin:0 0 8px}
+.m16-step .k{flex:0 0 auto;font-size:11px;font-weight:900;color:#fff;background:#1E5EFF;border-radius:8px;
+  padding:3px 8px;min-width:22px;text-align:center;margin-top:1px}
+.m16-step .v{font-size:12.2px;color:#334155;line-height:1.78}
+</style>
+<script>
+/* =====================================================================
+ * [v10.16] 사용 매뉴얼 — L열 정정 안내 + 예외 복구 매뉴얼 + 목차(TOC)
+ *   · ADD-ONLY: 기존 스크립트/함수/화면은 건드리지 않고 이 블록만 덧붙입니다.
+ *   · 이 스크립트는 전역 이름을 만들지 않습니다(IIFE + window.__m16Manual 하나).
+ * ===================================================================== */
+(function () {
+  'use strict';
+  if (window.__m16Manual) return;
+  window.__m16Manual = true;
+
+  function g(id) { return document.getElementById(id); }
+  function esc16(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  var TOC = [
+    ['m16-new',   '이번 버전 변경 (L열 정정)'],
+    ['m16-tools', '예외 관리 도구 한눈에'],
+    ['m16-100',   '⑤ 발행 100% 복구'],
+    ['m16-clear', '🧹 이전 예외 지우기'],
+    ['m16-cmp',   '두 버튼 비교 (언제 뭘 쓰나)'],
+    ['m16-check', '복구 확인 3단계'],
+    ['m16-faq',   '자주 묻는 질문'],
+    ['tmRoot',    '공급받는자 종사업장번호(L열) 안내'],
+    ['m12Root',   '6단계 집대성 매뉴얼 (v10.12)'],
+    ['manualV110Master', '전체 통합 매뉴얼 (v10.10)'],
+    ['manualV103', 'v10.3 상세 매뉴얼'],
+    ['manualV107', 'v10.7 상세'],
+    ['manualV108', 'v10.8 상세'],
+    ['manualV109', 'v10.9 상세']
+  ];
+
+  function build() {
+    var h = '';
+    h += '<div class="m16-wrap" id="m16Wrap">';
+
+    /* ── 머리말 ───────────────────────────────────────────── */
+    h += '  <div class="m16-vis">';
+    h += '    <span class="m16-ver">v10.16</span>';
+    h += '    <span class="m16-fix">🔧 L열 정정</span>';
+    h += '    <span class="m16-new">⑤ 발행 100% 복구 매뉴얼</span>';
+    h += '    <span class="m16-new">🧹 이전 예외 지우기 매뉴얼</span>';
+    h += '    <span class="m16-new">📑 목차 바로보기</span>';
+    h += '    <b style="font-size:13px;color:#0B1B33">사용 매뉴얼 — 이번 업데이트 &amp; 예외 관리</b>';
+    h += '  </div>';
+    h += '  <p>이 카드 하나만 읽으면 이번 버전에서 바뀐 것과 <b>예외를 되살리는 두 가지 방법</b>을 전부 알 수 있습니다. ' +
+         '아래 <b>목차</b>에서 궁금한 항목을 누르면 그 자리로 바로 이동합니다. ' +
+         '기존 6단계(<b>0 → 1 → 2 → E → 3 → R</b>) 사용법은 아래쪽 「6단계 집대성 매뉴얼」에 그대로 남아 있습니다.</p>';
+
+    /* ── 목차 ─────────────────────────────────────────────── */
+    h += '  <div class="m16-toc" id="m16Toc">';
+    h += '    <b>📑 목차 — 항목을 누르면 바로 이동합니다</b>';
+    h += '    <div class="m16-toc-grid">';
+    TOC.forEach(function (t, i) {
+      h += '<button type="button" data-m16toc="' + t[0] + '">' +
+           '<span class="n">' + (i + 1) + '</span><span>' + esc16(t[1]) + '</span></button>';
+    });
+    h += '    </div>';
+    h += '  </div>';
+
+    /* ── 1. 이번 버전 변경 ─────────────────────────────────── */
+    h += '  <h4 id="m16-new">1. 이번 버전에서 바뀐 것 — 종사업장번호가 <b>D열 → L열</b>로 갑니다' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <table><thead><tr><th style="width:26%">항목</th><th>이전 (v10.0 최종)</th><th>지금 (v10.16)</th></tr></thead><tbody>';
+    h += '    <tr><td>값이 들어가던 열</td><td><b>D열</b> — 공급자 종사업장번호 <span style="color:#B3261E;font-weight:800">(잘못된 열)</span></td>' +
+         '<td><b>L열</b> — 공급받는자 종사업장번호 <span style="color:#0F7A3D;font-weight:800">(원래 설계)</span></td></tr>';
+    h += '    <tr><td>D열</td><td><code>0004</code>가 찍힘</td><td><b>빈칸</b> — 원래 설계대로 되돌아옴</td></tr>';
+    h += '    <tr><td>L열</td><td>빈칸</td><td><code>0004</code>가 찍힘 (거래처 DB · 세금계산서 DB의 <b>종사업장번호</b> 값)</td></tr>';
+    h += '    <tr><td>앞의 0 보존</td><td>텍스트 서식</td><td><b>텍스트 서식 유지</b> — <code>0004</code>가 <code>4</code>로 바뀌지 않습니다</td></tr>';
+    h += '    <tr><td>적용되는 자동화</td><td colspan="2"><b>두 곳 모두</b> — ① 「홈택스 세금계산서 엑셀양식 자동화」 GAS, ② 「세금계산서 컨트롤 타워」 GAS + 웹앱</td></tr>';
+    h += '    <tr><td>값이 없을 때</td><td colspan="2">L열은 <b>빈칸</b> — 예전과 100% 같은 결과입니다</td></tr>';
+    h += '  </tbody></table>';
+    h += '  <div class="m16-ok">✅ <b>D열에 잘못 들어가던 값이 L열로 옮겨졌습니다.</b> ' +
+         '계산·합산·예외·발행률 로직은 <b>하나도 바뀌지 않았고</b>, 값이 기록되는 <b>열 위치만</b> D(4번째) → L(12번째)로 바뀌었습니다. ' +
+         '이미 발행한 지난달 시트는 그대로 두고, <b>다음 [2 엑셀 초안] / [3 최종 발행] 실행분부터</b> L열에 들어갑니다.</div>'
+         +
+         '<div class="m16-warn">📌 아래쪽에 남아 있는 <b>「v10.0 최종 · 공급자 종사업장번호(D열)」</b> 안내 카드는 그 버전의 기록입니다. <b>지금 기준 열은 L열</b>이므로, 그 카드의 D열 표기는 L열로 읽어 주세요. (기존 카드는 삭제하지 않고 그대로 보존했습니다.)</div>';
+
+    /* ── 2. 도구 한눈에 ───────────────────────────────────── */
+    h += '  <h4 id="m16-tools">2. 예외 관리 도구 한눈에 — 어디에 어떤 버튼이 있나' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <table><thead><tr><th style="width:24%">버튼</th><th style="width:26%">위치</th><th>하는 일</th></tr></thead><tbody>';
+    h += '    <tr><td><b>✎ 수정</b></td><td>[E 예외 처리] → <b>📋 등록 예외 리스트</b> 각 행</td><td>그 행의 <b>행 수정 패널</b>을 엽니다(출고박스·출고금액·발행박스·발행금액 표시).</td></tr>';
+    h += '    <tr><td><b>✅ 100% 복구</b></td><td>같은 행의 <b>[✎ 수정] 왼쪽</b></td><td>그 거래처 <b>1곳</b>의 활성 예외를 전부 취소해 발행률을 100%로 되돌립니다.</td></tr>';
+    h += '    <tr><td><b>⑤ 발행 100% 복구</b></td><td><b>행 수정 패널</b> → 유형 선택</td><td><b>위와 완전히 같은 일</b>을 합니다(들어가는 길만 다름). 유형에서 ⑤를 고르고 [예외 등록]을 누르면 됩니다.</td></tr>';
+    h += '    <tr><td><b>🧹 이전 예외 지우기</b></td><td>① [2 엑셀 초안] <b>실행 버튼 바로 우측</b><br>② [E 예외 처리] 상단 <b>🛠 v10.13 예외 관리 도구</b> 안</td>' +
+         '<td><b>모든 달(이전 달 포함)</b>의 활성 예외를 전부 취소합니다. <b>📌 고정 거래처</b>의 「거래처 전체 제외」 행은 보존합니다.</td></tr>';
+    h += '    <tr><td><b>🔍 예외 이력 진단</b></td><td>[E 예외 처리] → 🛠 예외 관리 도구</td><td><b>읽기 전용</b>. 활성·취소·해소 전체 이력을 등록시각 역순으로 보여주고, 지금 발행을 막는 행을 <b style="color:#B3261E">붉게</b> 표시합니다.</td></tr>';
+    h += '    <tr><td><b>🔗 3곳 저장소 점검/연결</b></td><td>[E 예외 처리] → 🛠 예외 관리 도구</td><td>📌 고정 목록 · 예외조정 시트 · 예외발행거래처 명단 <b>3곳의 어긋남</b>을 찾아 채웁니다.</td></tr>';
+    h += '  </tbody></table>';
+
+    /* ── 3. ⑤ 발행 100% 복구 ──────────────────────────────── */
+    h += '  <h4 id="m16-100">3. ⑤ 발행 100% 복구 — 한 업체만 되살리기' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <p><b>언제 쓰나요?</b> 특정 업체(예: <b>수창</b>)가 예외 처리 때문에 발행률이 <b>0%</b>로 보이거나 실제보다 훨씬 적게 나올 때, ' +
+         '그 업체만 <b>원래대로(100%)</b> 되돌리는 기능입니다.</p>';
+
+    h += '  <h5>방법 A — 리스트에서 바로 (가장 빠름)</h5>';
+    h += '  <div class="m16-step"><span class="k">1</span><span class="v">[<b>E 예외 처리</b>] 단계로 이동합니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">2</span><span class="v"><b>📋 등록 예외 리스트 (고정거래처 즐겨찾기)</b>에서 되살릴 업체 행을 찾습니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">3</span><span class="v">그 행의 <b>[✅ 100% 복구]</b> 버튼을 누릅니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">4</span><span class="v">확인창이 뜨면 <b>[확인]</b>을 누릅니다. → 화면 아래에 결과 메시지가 뜨고 리스트가 자동으로 새로 고쳐집니다.</span></div>';
+
+    h += '  <h5>방법 B — 행 수정 패널에서 (⑤ 유형 선택)</h5>';
+    h += '  <div class="m16-step"><span class="k">1</span><span class="v">[<b>E 예외 처리</b>] → 📋 등록 예외 리스트 → 되살릴 업체 행의 <b>[✎ 수정]</b>을 누릅니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">2</span><span class="v">패널에서 <b>[✎ 행 수정]</b> 옆 거래처명이 그 업체인지 확인합니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">3</span><span class="v">유형 선택에서 <b>「⑤ 발행 100% 복구 (예외 처리된 항목을 100%로 되돌린다)」</b>를 고릅니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">4</span><span class="v"><b>[예외 등록]</b> 버튼을 누릅니다. (⑤를 고르면 이 버튼이 「복구 실행」 역할을 합니다 — 다른 유형을 고르면 예전과 똑같이 예외 등록으로 동작합니다.)</span></div>';
+    h += '  <div class="m16-step"><span class="k">5</span><span class="v">확인창에서 <b>[확인]</b> → 패널이 닫히고 결과 메시지가 뜹니다.</span></div>';
+    h += '  <div class="m16-ok">두 방법은 <b>완전히 같은 기능</b>입니다. 어느 쪽을 눌러도 결과·기록 방식·계산 결과가 동일합니다.</div>';
+
+    h += '  <h5>실제로 무슨 일이 일어나나 (코드 기준)</h5>';
+    h += '  <ul>';
+    h += '    <li>예외조정 시트에서 <b>그 거래처</b>의 <b>상태 = 「활성」</b> 행만 골라, 11번째 열(상태)을 <b>「취소」</b>로 바꿉니다. ' +
+         '기존 <b>[취소]</b> 버튼과 <b>완전히 같은 기록 방식</b>입니다 — 계산 엔진은 바뀌지 않습니다.</li>';
+    h += '    <li>계산 엔진은 <b>「활성」 행만</b> 적용하므로, 취소된 순간 그 업체는 <b>예외 0건 = 발행률 100%</b>가 됩니다.</li>';
+    h += '    <li>결과 메시지 예: <code>✅ 수창 — 2026-12 활성 예외 2건을 취소(=발행 100% 복구)했습니다.</code></li>';
+    h += '  </ul>';
+    h += '  <div class="m16-warn">🛡 <b>절대 건드리지 않는 것</b> — ① 상태가 <b>「해소」</b>인 행(=보류 해소 이력), ' +
+         '② 상태가 <b>「취소」</b>인 행(=이미 지운 이력), ③ 유형이 <b>CARRY_ISSUE</b>(=보류분 귀속 발행 정산 이력). ' +
+         '이 세 가지는 100% 복구를 눌러도 <b>그대로 남습니다</b>.</div>';
+
+    h += '  <h5>⚠️ 다른 달 예외가 남아 있을 때 (중요)</h5>';
+    h += '  <p>3단계 계산은 <b>월을 구분하지 않고 거래처명으로</b> 활성 예외를 적용합니다. 그래서 <b>지난달</b>에 등록한 활성 예외가 남아 있으면 ' +
+         '이번 달만 취소해도 <b>100%가 되지 않습니다</b>. 이때는 확인창이 한 번 더 뜹니다.</p>';
+    h += '  <div class="m16-err">화면 문구: <b>「다른 달(2026-11)에도 활성 예외가 있습니다. 100% 복구를 완성하려면 이 행들도 취소해야 합니다. 함께 할까요?」</b><br>' +
+         '→ <b>[확인]</b>을 누르면 그 달의 활성 예외까지 함께 취소해 <b>진짜 100%</b>가 됩니다. <b>[취소]</b>를 누르면 이번 달만 취소된 상태로 남습니다.</div>';
+
+    /* ── 4. 🧹 이전 예외 지우기 ───────────────────────────── */
+    h += '  <h4 id="m16-clear">4. 🧹 이전 예외 지우기 — 모든 달의 예외를 한 번에 정리' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <p><b>언제 쓰나요?</b> 지난달·지난 분기에 등록한 예외가 남아 있어서 <b>이번 달 발행률이 이상하게(0% 등) 보일 때</b>, ' +
+         '여러 업체를 <b>한 번에</b> 깨끗하게 리셋하는 기능입니다. 업체 <b>하나만</b> 되살릴 때는 3번(⑤ 발행 100% 복구)을 쓰세요.</p>';
+
+    h += '  <h5>버튼 위치 — 두 곳에 있습니다 (같은 기능)</h5>';
+    h += '  <table><thead><tr><th style="width:38%">위치</th><th>설명</th></tr></thead><tbody>';
+    h += '    <tr><td><b>[2 엑셀 초안]</b> 실행 버튼 <b>바로 오른쪽</b></td><td>2단계를 실행하기 전에 <b>한 번 눌러 정리</b>하는 용도로 가장 편합니다.</td></tr>';
+    h += '    <tr><td><b>[E 예외 처리]</b> 상단 <b>🛠 v10.13 예외 관리 도구</b> 안</td><td>예외를 보다가 바로 정리할 때 사용합니다.</td></tr>';
+    h += '  </tbody></table>';
+
+    h += '  <h5>누르면 나오는 확인창 (그대로 안내)</h5>';
+    h += '  <div class="m16-err"><b>🧹 이전 예외 지우기</b><br>' +
+         '2026-12 의 활성 예외를 포함해 <b>모든 달(이전 달)의 활성 예외까지 전부 [취소] 처리</b>합니다.<br>' +
+         '· 📌 고정 거래처(매달 "거래처 전체 제외" 관리)의 제외 행은 <b>그대로 남깁니다</b>.<br>' +
+         '· <b>"해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 지우지 않습니다.</b><br><br>실행할까요?</div>';
+    h += '  <p>→ <b>[확인]</b>을 눌러야만 실행됩니다. 확인(<code>confirm</code>) 없이는 <b>서버가 요청 자체를 거부</b>합니다(실수 방지 잠금장치).</p>';
+
+    h += '  <h5>실제로 하는 일 (코드 기준)</h5>';
+    h += '  <ul>';
+    h += '    <li>예외조정 시트의 <b>모든 집계월</b>을 훑어, <b>상태 = 「활성」</b>인 행을 11번째 열에서 <b>「취소」</b>로 바꿉니다.</li>';
+    h += '    <li>보존 대상은 아래 표와 같습니다. <b>지우는 것이 아니라 상태를 「취소」로 바꾸는 것</b>이라 이력은 남습니다.</li>';
+    h += '    <li>결과 메시지 예: <code>🧹 전체 월 — 활성 예외 7건을 지웠고, 📌 고정 거래처 제외행 2건(○○, △△)은 그대로 남겼습니다.</code></li>';
+    h += '  </ul>';
+    h += '  <table><thead><tr><th style="width:46%">대상</th><th>결과</th></tr></thead><tbody>';
+    h += '    <tr><td>상태 = 「활성」인 일반 예외 (모든 달)</td><td><b style="color:#B3261E">취소 처리</b> (발행에 더 이상 영향 없음)</td></tr>';
+    h += '    <tr><td>📌 고정 거래처의 「② 거래처 전체 제외 / ② 고정 거래처」 행</td><td><b style="color:#0F7A3D">보존</b> (매달 자동으로 제외되어야 하는 설정이라 남깁니다)</td></tr>';
+    h += '    <tr><td>상태 = 「해소」 행 (보류 해소 이력)</td><td><b style="color:#0F7A3D">보존</b></td></tr>';
+    h += '    <tr><td>상태 = 「취소」 행 (이미 지운 이력)</td><td><b style="color:#0F7A3D">보존</b></td></tr>';
+    h += '    <tr><td>유형 = CARRY_ISSUE (보류분 귀속 발행 정산)</td><td><b style="color:#0F7A3D">보존</b></td></tr>';
+    h += '  </tbody></table>';
+    h += '  <div class="m16-warn">⚠️ 실행 후에는 반드시 <b>[3 최종 발행]</b>(또는 [2 엑셀 초안])을 <b>다시 실행</b>해야 ' +
+         '엑셀업로드양식에 반영됩니다. 예외를 지우는 것만으로는 시트 숫자가 바뀌지 않습니다.</div>';
+    h += '  <div class="m16-ok">↩️ <b>실수로 지웠다면?</b> 삭제가 아니라 <b>상태를 「취소」로 바꾼 것</b>이므로 되돌릴 수 있습니다. ' +
+         '예외조정 시트에서 해당 행의 <b>상태 셀을 「활성」으로 직접 고치면</b> 원래대로 돌아옵니다.</div>';
+
+    /* ── 5. 비교 ──────────────────────────────────────────── */
+    h += '  <h4 id="m16-cmp">5. 두 버튼 비교 — 언제 무엇을 쓰나' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <table><thead><tr><th style="width:22%">구분</th><th style="width:39%">⑤ 발행 100% 복구</th><th>🧹 이전 예외 지우기</th></tr></thead><tbody>';
+    h += '    <tr><td>대상</td><td><b>거래처 1곳</b>만</td><td><b>모든 거래처</b></td></tr>';
+    h += '    <tr><td>범위(달)</td><td>선택한 집계월 (다른 달은 확인창에서 선택)</td><td><b>모든 달</b>(이전 달 포함)</td></tr>';
+    h += '    <tr><td>보존</td><td>해소 · 취소 · CARRY_ISSUE 이력</td><td>해소 · 취소 · CARRY_ISSUE + <b>📌 고정 거래처 제외행</b></td></tr>';
+    h += '    <tr><td>쓰는 때</td><td>「수창만 0%예요」처럼 <b>한 업체</b>가 이상할 때</td><td>「이번 달 전체가 이상해요」처럼 <b>전체를 리셋</b>할 때</td></tr>';
+    h += '    <tr><td>확인창</td><td>1회 (+ 다른 달이 있으면 1회 더)</td><td>1회</td></tr>';
+    h += '    <tr><td>결과 확인</td><td colspan="2">등록 예외 리스트가 <b>자동 새로고침</b>되고, 🔍 예외 이력 진단을 다시 눌러 <b>붉은 행이 사라졌는지</b> 확인합니다.</td></tr>';
+    h += '  </tbody></table>';
+
+    /* ── 6. 확인 3단계 ────────────────────────────────────── */
+    h += '  <h4 id="m16-check">6. 복구가 제대로 됐는지 확인하는 3단계' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <div class="m16-step"><span class="k">1</span><span class="v"><b>등록 예외 리스트</b>에서 그 업체 행이 <b>사라졌는지</b> 봅니다. (자동 새로고침됩니다)</span></div>';
+    h += '  <div class="m16-step"><span class="k">2</span><span class="v">[<b>R 발행률 리포트</b>]에서 그 업체(또는 그 달)의 발행률이 <b>100%</b>로 돌아왔는지 봅니다.</span></div>';
+    h += '  <div class="m16-step"><span class="k">3</span><span class="v">[<b>3 최종 발행</b>]을 다시 실행해 <b>엑셀업로드양식</b>에 실제로 반영합니다. 누락 검증이 모두 <code>=</code>이면 정상입니다.</span></div>';
+    h += '  <div class="m16-ok">🔍 <b>진단 도구</b>로 더 정확히 확인: [E 예외 처리] → 🛠 예외 관리 도구 → 거래처명 입력 → <b>🔍 예외 이력 진단</b>. ' +
+         '<b>「지금 발행을 막는 중」</b> 붉은 행이 하나도 없으면 완전히 복구된 상태입니다.</div>';
+
+    /* ── 7. FAQ ───────────────────────────────────────────── */
+    h += '  <h4 id="m16-faq">7. 자주 묻는 질문' +
+         '<button class="m16-back" type="button" data-m16toc="m16Toc">↑ 목차</button></h4>';
+    h += '  <table><thead><tr><th style="width:44%">질문</th><th>답</th></tr></thead><tbody>';
+    h += '    <tr><td>⑤ 100% 복구를 눌렀는데 발행률이 그대로예요</td><td><b>다른 달</b>의 활성 예외가 남아 있을 가능성이 큽니다. 확인창에서 <b>[확인]</b>을 눌러 「다른 달 포함」으로 다시 실행하거나, 🔍 예외 이력 진단에서 <b>붉은 행</b>을 확인하세요.</td></tr>';
+    h += '    <tr><td>🧹 이전 예외 지우기로 📌 고정 거래처도 지워지나요?</td><td><b>아니요.</b> 고정 거래처의 「거래처 전체 제외 / 고정 거래처」 행은 <b>항상 보존</b>됩니다. 매달 자동 제외되어야 하는 정상 설정이기 때문입니다.</td></tr>';
+    h += '    <tr><td>보류 해소 이력·정산 이력도 지워지나요?</td><td><b>아니요.</b> 상태 「해소」 행과 <b>CARRY_ISSUE</b>(보류분 귀속 발행) 행은 두 버튼 모두 <b>절대 건드리지 않습니다</b>.</td></tr>';
+    h += '    <tr><td>실수로 지웠어요. 되돌릴 수 있나요?</td><td><b>됩니다.</b> 삭제가 아니라 상태를 「취소」로 바꾼 것이라, 예외조정 시트에서 해당 행의 <b>상태 셀을 「활성」</b>으로 고치면 원래대로 돌아옵니다.</td></tr>';
+    h += '    <tr><td>③ 거래처 수정발행·④ 기발행완료 같은 예외도 지워지나요?</td><td><b>🧹</b>는 <b>전부</b> 취소합니다(고정 거래처 제외행·정산 이력 제외). <b>⑤</b>는 <b>한 업체</b>의 활성 예외를 전부 취소합니다. 어느 쪽이든 원하는 업체·항목만 되살리려면 🔍 진단으로 <b>어떤 행이 막고 있는지</b> 먼저 확인하세요.</td></tr>';
+    h += '    <tr><td>두 버튼을 눌러도 엑셀 시트 숫자가 그대로예요</td><td>정상입니다. 예외는 <b>계산 재료</b>일 뿐이라, <b>[2 엑셀 초안] 또는 [3 최종 발행]을 다시 실행</b>해야 시트에 반영됩니다.</td></tr>';
+    h += '    <tr><td>L열 정정 때문에 지난달 발행분이 바뀌나요?</td><td><b>아니요.</b> 이미 홈택스에 올린 발행분과 지난달 시트는 그대로입니다. <b>다음 실행분부터</b> L열에 들어갑니다.</td></tr>';
+    h += '  </tbody></table>';
+
+    h += '</div>';
+    return h;
+  }
+
+  function toast16(msg) {
+    try {
+      var t = document.createElement('div');
+      t.className = 'm16-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 4200);
+    } catch (e) {}
+  }
+
+  function jump16(id, tries) {
+    var el = g(id);
+    if (!el) {
+      if ((tries || 0) < 3) { setTimeout(function () { jump16(id, (tries || 0) + 1); }, 450); return; }
+      toast16('해당 항목을 아직 찾지 못했습니다.\n매뉴얼이 모두 그려진 뒤 다시 눌러 주세요.');
+      return;
+    }
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    try {
+      el.classList.add('m16-hit');
+      setTimeout(function () { try { el.classList.remove('m16-hit'); } catch (e) {} }, 1700);
+    } catch (e) {}
+  }
+
+  function render() {
+    var body = g('manualBody');
+    if (!body || g('m16Wrap')) return;
+    try { body.insertAdjacentHTML('afterbegin', build()); } catch (e) {}
+  }
+
+  /* 클릭 위임 — TOC 버튼과 각 항목의 [↑ 목차] 버튼을 함께 처리 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var btn = (t && t.closest) ? t.closest('[data-m16toc]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-m16toc');
+    if (!id) return;
+    ev.preventDefault();
+    jump16(id, 0);
+  });
+
+  render();
+  [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(render, ms); });
+  try {
+    if (g('manualBody')) new MutationObserver(render).observe(g('manualBody'), { childList: true });
   } catch (e) {}
 })();
 </script>
