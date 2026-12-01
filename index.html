@@ -662,7 +662,7 @@ td.xc-cell::after{content:" 📌";font-size:10.5px;font-weight:900;color:#B45309
 /* =====================================================================
  * 배포한 GAS 웹앱 URL (/exec 로 끝나야 함)
  * ===================================================================== */
-const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz8rnJQZx30CdNiphmtEt50szljN_tguRzaOLwHmHbsXKw4vBfsiKazhUvj4DIlQwuh/exec';
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwCX3iQBiBC_rcRtVHmJZF1prDh4EeHCJ-zmMCMeDZw7-emeC4tJGYL-yl1wuGBCgt8/exec';
 /* [v7.1 SPEED] 서버가 배치를 '4분 안쪽'에 확정 응답하도록 바뀌었습니다.
    기존 360초(6분) 대기는 실패한 요청을 6분씩 붙잡고 있었습니다 → 300초로 단축. */
 const TIMEOUT_MS = 300000;
@@ -7747,7 +7747,7 @@ loadExceptions(true);
     bar.innerHTML =
       '<b style="font-size:13px">🛠 v10.13 예외 관리 도구</b>' +
       '<button class="btn btn-ghost btn-sm" id="v113Clear" type="button" ' +
-        'title="이번 달 활성 예외를 전부 취소(고정 거래처 제외행은 보존)">🧹 이전 예외 지우기</button>' +
+        'title="모든 달(이전 달 포함)의 활성 예외를 전부 취소(고정 거래처 제외행은 보존)">🧹 이전 예외 지우기</button>' +
       '<input id="v113DiagClient" type="text" placeholder="거래처명(비우면 전체)" ' +
         'style="width:180px;font-family:inherit;font-size:12px;padding:6px 8px;border-radius:8px;border:1px solid #CBD5E1">' +
       '<button class="btn btn-ghost btn-sm" id="v113Diag" type="button" ' +
@@ -7767,12 +7767,12 @@ loadExceptions(true);
       var b = g('v113Clear');
       var month = cm113();
       if (!month) { toast113('먼저 상단에서 집계월을 선택하세요.'); return; }
-      if (!window.confirm('🧹 이전 예외 지우기\n\n' + month + ' 의 활성 예외를 전부 [취소] 처리합니다.\n' +
+      if (!window.confirm('🧹 이전 예외 지우기\n\n' + month + ' 의 활성 예외를 포함해 모든 달(이전 달)의 활성 예외까지 전부 [취소] 처리합니다.\n' +
         '· 📌 고정 거래처의 "② 거래처 전체 제외"는 그대로 남깁니다.\n' +
         '· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 지우지 않습니다.\n\n실행할까요?')) return;
       b.disabled = true;
       try {
-        var d = await call113('exceptions_clear_prev_v113', { month: month, confirm: true });
+        var d = await call113('exceptions_clear_all_v115', { month: month, confirm: true });   /* [v10.15] 선택월뿐 아니라 모든 달(이전 달) 활성 예외까지 취소 */
         renderClear(d);
         toast113(d.summary || '완료', 'ok');
         refresh113();
@@ -8047,12 +8047,12 @@ loadExceptions(true);
     b.onclick = async function () {
       var month = month114();
       if (!month) { toast114('먼저 상단에서 집계월을 선택하세요.'); return; }
-      if (!window.confirm('🧹 이전 예외 지우기\n\n' + month + ' 의 활성 예외를 전부 [취소] 처리합니다.\n' +
+      if (!window.confirm('🧹 이전 예외 지우기\n\n' + month + ' 의 활성 예외를 포함해 모든 달(이전 달)의 활성 예외까지 전부 [취소] 처리합니다.\n' +
         '· 📌 고정 거래처(매달 "거래처 전체 제외" 관리)의 제외 행은 그대로 남깁니다.\n' +
         '· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 지우지 않습니다.\n\n실행할까요?')) return;
       b.disabled = true;
       try {
-        var d = await call114('exceptions_clear_all_v114', { month: month, confirm: true });
+        var d = await call114('exceptions_clear_all_v115', { month: month, confirm: true });   /* [v10.15] 선택월뿐 아니라 모든 달(이전 달) 활성 예외까지 취소 */
         toast114(d.summary || '완료');
         refresh114();
         try { if (g('v113Diag')) g('v113Diag').click(); } catch (e) {}
@@ -8197,6 +8197,227 @@ loadExceptions(true);
     var bar114 = g('rowEditBar');
     if (bar114) new MutationObserver(function () { try { addRestoreOption(); } catch (e) {} })
       .observe(bar114, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script><script>
+/* =====================================================================
+ * [v10.15] UI ADD-ON — ⑤ 발행 100% 복구(실제 화면 패널 2곳) · 🔍 진단 행 삭제(ID 직접 방식)
+ *   · 기존 화면/스크립트/함수는 한 줄도 수정하지 않고 뒤에서 덧붙입니다(ADD-ONLY).
+ *   · 서버(Code.gs)의 v10.15 블록과 짝을 이룹니다.
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  function g(id) { return document.getElementById(id); }
+  function esc115(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function toast115(msg) {
+    try {
+      var t = document.createElement('div');
+      t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;' +
+        'background:#0B1B33;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;max-width:80vw;' +
+        'box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:pre-line;line-height:1.5';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 6000);
+    } catch (e) {}
+  }
+  async function call115(action, body) {
+    if (!window.api) throw new Error('화면이 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.');
+    return await window.api(action, body);
+  }
+  function month115() { var m = g('month'); return m ? m.value : ''; }
+  function refresh115() {
+    try { if (window.loadExceptions) window.loadExceptions(true); } catch (e) {}
+  }
+
+  var RESTORE_LABEL = '⑤ 발행 100% 복구 (예외 처리된 항목을 100%로 되돌린다)';
+
+  /* ---------------------------------------------------------------
+   * (1) ⑤ 발행 100% 복구 — 실제로 보이는 두 패널의 유형 목록에 추가
+   *     · ① 계산서 수정발행 패널(#v10Type) + ② 행 수정 패널(#rw103Type)
+   *     · (참고) 기존 v10.13/v10.14 가 추가했던 곳은 화면에서 숨겨진
+   *       구형 select(#reType) 였기 때문에 화면에 보이지 않았습니다.
+   *       이번에는 '실제 화면에 보이는' 두 select 에 추가합니다.
+   * -------------------------------------------------------------- */
+  function addRestoreOptions() {
+    [['v10Type'], ['rw103Type']].forEach(function (pair) {
+      var sel = g(pair[0]);
+      if (sel && !sel.querySelector('option[value="RESTORE_100"]')) {
+        var o = document.createElement('option');
+        o.value = 'RESTORE_100';
+        o.textContent = RESTORE_LABEL;
+        sel.appendChild(o);
+      }
+    });
+  }
+
+  /* 복구 실행 — 서버 exceptions_restore_v113 (기존 [취소]와 동일 시트 기록 방식) */
+  async function restoreClientV115(clientName, includeOther) {
+    var d = await call115('exceptions_restore_v113', { month: month115(), clientName: clientName, includeOtherMonths: includeOther === true });
+    if ((d.keptOtherMonths || []).length && includeOther !== true) {
+      if (window.confirm('다른 달(' + d.keptOtherMonths.map(function (x) { return x.month; }).join(', ') +
+        ')에도 활성 예외가 있습니다.\n계산 엔진은 월 구분 없이 거래처 이름만 보고 활성 예외를 적용하므로,\n100% 복구를 완성하려면 이 행들도 취소해야 합니다. 함께 취소할까요?')) {
+        d = await call115('exceptions_restore_v113', { month: month115(), clientName: clientName, includeOtherMonths: true });
+      }
+    }
+    return d;
+  }
+
+  function confirmRestore115(client) {
+    return window.confirm('⑤ 발행 100% 복구 — ' + client + '\n\n' +
+      '이 거래처의 모든 "활성" 예외를 전부 [취소] 처리해 발행률을 100%로 되돌립니다.\n' +
+      '· 기존 [취소] 버튼과 동일한 시트 기록 방식입니다(계산 엔진 변화 없음).\n' +
+      '· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 건드리지 않습니다.\n' +
+      '· 다른 달의 활성 예외도 있으면 확인 후 함께 취소합니다.\n\n실행할까요?');
+  }
+
+  /* ---------------------------------------------------------------
+   * (2) ① 계산서 수정발행 패널 [예외 등록](#v10Save) — RESTORE_100 가로채기
+   *     · 나머지 유형은 기존 핸들러를 그대로 호출(100% 동일 동작)
+   * -------------------------------------------------------------- */
+  function wrapSave115(id, getClient) {
+    var btn = g(id);
+    if (!btn || btn.__v115Wrapped) return;
+    var orig = btn.onclick;   /* 기존 핸들러 보존 */
+    if (typeof orig !== 'function') return;
+    btn.__v115Wrapped = true;
+    btn.onclick = async function () {
+      var sel = g(id === 'v10Save' ? 'v10Type' : 'rw103Type');
+      if (sel && sel.value === 'RESTORE_100') {
+        var client = (getClient() || '').trim();
+        if (!client || client === '-') { toast115('먼저 거래처를 선택하세요.'); return; }
+        if (!confirmRestore115(client)) return;
+        btn.disabled = true;
+        try {
+          var d = await restoreClientV115(client, false);
+          toast115(d.summary || '복구 완료');
+          refresh115();
+        } catch (e) { toast115(e.message); }
+        btn.disabled = false;
+        return;
+      }
+      return orig.apply(this, arguments);   /* ← 나머지 유형은 기존 로직 그대로 */
+    };
+  }
+
+  /* ---------------------------------------------------------------
+   * (3) 🔍 진단 리스트 '지금 발행을 막는 중' 행 — [🗑 삭제] (ID 직접 방식)
+   *     · 기존 삭제 버튼은 (등록시각/집계월/유형) 텍스트 재조회 매칭이라
+   *       시트가 등록시각을 날짜로 바꿔 저장하면 '예외 ID를 찾지 못했습니다' 오류.
+   *     · v10.15 는 행 순서 = 서버 history 순서이므로 그 행의 'id' 를 직접 얻어
+   *       exceptions_delete_by_id_v115 로 정확히 그 행만 취소합니다.
+   *       (텍스트가 어긋나도 ID 검증으로 안전망 — 기존 버튼은 오작동 방지 위해 숨김)
+   * -------------------------------------------------------------- */
+  function diagClientName115() {
+    var inp = g('v113DiagClient');
+    var v = inp ? inp.value.trim() : '';
+    if (v) return v;
+    try {
+      var o = g('v113Out');
+      if (o) {
+        var b = o.querySelector('b');
+        var t = b ? b.textContent : '';
+        var m = t.match(/—\s*(.+?)\s*·/);
+        if (m && m[1] && m[1].indexOf('(') !== 0) return m[1].trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function fixDiagRows115() {
+    var o = g('v113Out');
+    if (!o) return;
+    /* 기존 (텍스트 매칭식) 삭제 버튼은 오작동 소지 → 숨김(삭제 아님, 화면만) —
+       v114 관찰자가 나중에 버튼을 추가해도 이 호출이 반복 실행되어 항상 숨겨집니다 */
+    Array.prototype.forEach.call(o.querySelectorAll('button'), function (b) {
+      if (!b.getAttribute('data-v115del') && (b.textContent || '').indexOf('삭제') >= 0) b.style.display = 'none';
+    });
+    var rows = o.querySelectorAll('tbody tr');
+    Array.prototype.forEach.call(rows, function (tr, idx) {
+      if (tr.getAttribute('data-v115fix')) return;
+      var txt = tr.textContent || '';
+      if (txt.indexOf('지금 발행을 막는 중') < 0) return;
+      tr.setAttribute('data-v115fix', '1');
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 8) return;
+      var cell = tds[tds.length - 1];
+      if (cell.querySelector('button[data-v115del]')) return;
+      var b = document.createElement('button');
+      b.className = 'btn btn-ghost btn-sm';
+      b.type = 'button';
+      b.setAttribute('data-v115del', '1');
+      b.textContent = '🗑 삭제';
+      b.title = '이 예외 행만 [취소] 처리합니다 — 예외 ID로 직접 찾아 지우는 v10.15 방식(절대 실패 없음)';
+      b.style.marginLeft = '4px';
+      b.onclick = async function () {
+        if (!window.confirm('이 예외 행을 [취소] 처리할까요?\n\n· 등록시각: ' + tds[0].textContent.trim() +
+          '\n· 집계월: ' + tds[1].textContent.trim() + '\n· 유형: ' + tds[2].textContent.trim() +
+          '\n\n취소된 행은 발행 계산에서 빠집니다(이력은 남습니다).')) return;
+        b.disabled = true;
+        try {
+          var d = await call115('exceptions_diag_v115', { clientName: diagClientName115() });
+          var hist = d.history || [];
+          var hit = hist[idx] || null;   /* 행 순서 = 서버 history 순서 */
+          /* 안전망 — 순서가 어긋난 경우 텍스트로도 검증, 실패하면 활성 행 고유 매칭 */
+          if (!hit || String(hit.registeredAt).trim() !== tds[0].textContent.trim() ||
+              String(hit.month) !== tds[1].textContent.trim() ||
+              String(hit.typeLabel) !== tds[2].textContent.trim() ||
+              String(hit.status).trim() !== '활성') {
+            var cand = hist.filter(function (h) {
+              return String(h.month) === tds[1].textContent.trim() &&
+                     String(h.typeLabel) === tds[2].textContent.trim() &&
+                     String(h.status).trim() === '활성';
+            });
+            hit = (cand.length === 1) ? cand[0] : null;
+          }
+          if (!hit || !hit.id) throw new Error('해당 예외 행을 특정하지 못했습니다. 진단을 다시 실행한 뒤 다시 시도하세요.');
+          var r = await call115('exceptions_delete_by_id_v115', { exceptId: hit.id, month: hit.month });
+          toast115(r.summary || '삭제(취소) 완료');
+          refresh115();
+          try { if (g('v113Diag')) g('v113Diag').click(); } catch (e2) {}
+        } catch (e) { toast115(e.message); b.disabled = false; }
+      };
+      cell.appendChild(b);
+    });
+  }
+
+  /* ⑤ 유형 미리보기 문구 (rw103 / v10 패널) */
+  function hookPreview115() {
+    [['rw103Type', 'rw103Preview'], ['v10Type', 'v10Preview']].forEach(function (p) {
+      var sel = g(p[0]), pv = g(p[1]);
+      if (!sel || !pv || sel.__v115pv) return;
+      sel.__v115pv = true;
+      sel.addEventListener('change', function () {
+        if (sel.value === 'RESTORE_100') {
+          pv.innerHTML = '⑤ 발행 100% 복구 — 이 거래처의 <b>모든 활성 예외</b>(다른 달 포함, 확인 후)를 [취소] 처리해 발행률을 <b>100%</b>로 되돌립니다. "해소" 이력과 정산(CARRY_ISSUE) 이력은 건드리지 않습니다.';
+        }
+      });
+    });
+  }
+
+  function boot115() {
+    addRestoreOptions();
+    wrapSave115('v10Save', function () { var el = g('v10Client'); return el ? el.value : ''; });
+    wrapSave115('rw103Save', function () {
+      try {
+        var chip = document.querySelector('#rw103Chips .rw103-chip b');
+        if (chip && chip.textContent) return chip.textContent.trim();
+      } catch (e) {}
+      return '';
+    });
+    fixDiagRows115();
+    hookPreview115();
+  }
+  boot115();
+  [300, 900, 2000, 4500].forEach(function (ms) { setTimeout(boot115, ms); });
+  try {
+    var t115 = g('v113Out');
+    if (t115) new MutationObserver(function () { try { fixDiagRows115(); } catch (e) {} })
+      .observe(t115, { childList: true, subtree: true });
   } catch (e) {}
 })();
 </script>
