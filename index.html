@@ -8871,6 +8871,9 @@ loadExceptions(true);
  * ██  [v10.0 최종 — 추가 블록 v10.16 매뉴얼] 사용 매뉴얼 15 · 16 항목 추가
  * ---------------------------------------------------------------------------- 
  * 추가 전용(ADD-ONLY). 기존 매뉴얼 본문은 지우지 않고, 매뉴얼 창에 덧붙입니다.
+ * [v10.17-FIX2 레이아웃 수정] 삽입 위치를 창 '맨 위(afterbegin)' → '맨 끝(beforeend)'
+ *           으로 바꿔, 14(v10.9 상세) 목차·본문 다음에 15 → 16 순서로 이어집니다.
+ *           15/16 제목에 앵커 id 를 달아 목차에서 바로 이동 가능합니다.
  * ===================================================================== */
 (function () {
   function g(id) { return document.getElementById(id); }
@@ -8882,7 +8885,7 @@ loadExceptions(true);
     h += '<p style="margin:6px 0 0">※ 그 밖의 모든 기능은 이전과 100% 동일합니다. 아래 내용은 이번에 <b>새로 추가</b>된 방법입니다.</p>';
 
     /* ---- 15 ---- */
-    h += '<h3 style="margin:12px 0 4px;font-size:13px;font-weight:800">15. 복수 사업자번호 예외적 시트 등록/적용</h3>';
+    h += '<h3 id="manualSec15V116" style="margin:12px 0 4px;font-size:13px;font-weight:800">15. 복수 사업자번호 예외적 시트 등록/적용</h3>';
     h += '<p style="margin:4px 0">어떤 거래처가 사업자번호를 2개 이상 가지고 있어서, <b>노션 거래처 DB에 등록되지 않은 다른 사업자번호</b>로 세금계산서를 발행해야 할 때 쓰는 방법입니다.</p>';
     h += '<ol style="margin:6px 0 0 18px;padding:0;line-height:1.9">';
     h += '<li><b>[E 예외 처리] 화면을 맨 아래로 내리면</b> 🔧 <b>복수 사업자번호 수동 교체</b> 패널이 있습니다.</li>';
@@ -8894,7 +8897,7 @@ loadExceptions(true);
     h += '</ol>';
 
     /* ---- 16 ---- */
-    h += '<h3 style="margin:12px 0 4px;font-size:13px;font-weight:800">16. 한맥상사 처리 절차 (고정 제외 거래처를 "저번달 금액까지 몰아서" 발행하기)</h3>';
+    h += '<h3 id="manualSec16V116" style="margin:12px 0 4px;font-size:13px;font-weight:800">16. 한맥상사 처리 절차 (고정 제외 거래처를 "저번달 금액까지 몰아서" 발행하기)</h3>';
     h += '<p style="margin:4px 0">예시 상황: 한맥상사는 <b>고정 거래처(매월 거래처 전체 제외)</b>라서 이번 달 80박스 10,000,000원이 <b>등록 예외 리스트에서 발행률 0%로 빠져</b> 있는데, 갑자기 "지난달 분까지 합쳐서 <b>130박스 16,250,000원</b>짜리 세금계산서를 한 장에 발행해 달라"고 요청했습니다.</p>';
     h += '<p style="margin:4px 0"><b>원리(왜 이렇게 하는지):</b> "거래처 전체 제외"이 무조건 먼저 적용되는 규칙(우선순위 1위)이 있어서, 제외가 살아 있는 한 어떤 발행값도 반영되지 않습니다. 그래서 <b>① 이번 달 제외를 취소 → ② ③ 거래처 수정발행에 총 수량 130 / 총액 16,250,000 입력</b>하는 순서입니다. 금액이 출고금액보다 커도(몰아서 발행) 이 시스템은 애초에 그 계산을 지원하며, 차액 검증도 0으로 정확히 맞습니다.</p>';
     h += '<ol style="margin:6px 0 0 18px;padding:0;line-height:1.9">';
@@ -8912,7 +8915,45 @@ loadExceptions(true);
   function render() {
     var body = g('manualBody');
     if (!body || g('ovrManualV116')) return;
-    try { body.insertAdjacentHTML('afterbegin', build()); } catch (e) {}
+    try { body.insertAdjacentHTML('beforeend', build()); injectTocV116_(); } catch (e) {}
+  }
+
+  /* [v10.17-FIX2] 목차에 15·16 항목을 '14' 항목 바로 다음에 끼워 넣습니다.
+   * 기존 목차 DOM 은 건드리지 않고, 같은 모양의 항목 2개를 뒤에만 추가합니다.
+   * 목차에서 14 항목을 찾지 못하면 아무것도 하지 않습니다(본문 순서는 항상 보장됨). */
+  function injectTocV116_() {
+    var body = g('manualBody');
+    if (!body || g('ovrTocV116')) return;
+    try {
+      var leaves = body.querySelectorAll('a,div,span,li,p,b');
+      var anchor = null;
+      for (var i = 0; i < leaves.length; i++) {
+        var t = (leaves[i].textContent || '').replace(/\s+/g, '');
+        if (t === '14' || t === '14.v10.9상세' || t === 'v10.9상세') anchor = leaves[i];
+      }
+      if (!anchor) return;
+      var host = anchor.parentNode;
+      var mk = function (no, title, target) {
+        var a = document.createElement('a');
+        a.setAttribute('data-ovr-toc', '1');
+        a.href = 'javascript:void(0)';
+        a.setAttribute('style', 'cursor:pointer;text-decoration:underline;display:block');
+        a.textContent = no + ' ' + title;
+        a.onclick = function () {
+          var el = g(target);
+          if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        };
+        return a;
+      };
+      var e15 = mk('15', '복수 사업자번호 예외적 시트 등록/적용', 'manualSec15V116');
+      var e16 = mk('16', '한맥상사 처리 절차', 'manualSec16V116');
+      if (anchor.nextSibling) { host.insertBefore(e16, anchor.nextSibling); host.insertBefore(e15, e16); }
+      else { host.appendChild(e15); host.appendChild(e16); }
+      var mark = document.createElement('div');
+      mark.id = 'ovrTocV116';
+      mark.style.display = 'none';
+      body.appendChild(mark);
+    } catch (e) {}
   }
 
   render();
@@ -8920,3 +8961,4 @@ loadExceptions(true);
   try { if (g('manualBody')) new MutationObserver(render).observe(g('manualBody'), { childList: true }); } catch (e) {}
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
