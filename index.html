@@ -367,6 +367,142 @@ td.xc-cell::after{content:" 📌";font-size:10.5px;font-weight:900;color:#B45309
     <button class="navbtn2" id="btnManualOpen" type="button">📘 사용 매뉴얼</button>
   </div>
 
+<style id="manualV2css">
+/* =========================================================================
+   [Manual v2] 사용 매뉴얼 전용 스타일 — .mm 스코프 안에서만 적용
+   · 기존 전역 규칙은 단 하나도 수정하지 않습니다.
+   ========================================================================= */
+#manualSec.on .step-bd{max-width:1140px}
+#manualSec #manualBody{display:none!important}
+
+.mm{
+  --mm-navy:#0B1B33; --mm-blue:#1E5EFF; --mm-line:#E4EAF3; --mm-line2:#EEF2F8;
+  --mm-tx:#334155; --mm-tx2:#64748B; --mm-soft:#F6F9FE;
+  font-size:13px; color:var(--mm-tx); letter-spacing:-.012em;
+}
+.mm *{box-sizing:border-box}
+.mm a{text-decoration:none}
+
+/* ---------- 상단 6단계 리본 ---------- */
+.mm-flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  margin:0 0 16px; padding:12px 13px; border-radius:14px;
+  background:linear-gradient(160deg,#0B1B33 0%,#16305A 100%);
+  border:1px solid #0B1B33; box-shadow:0 14px 28px -24px rgba(11,27,51,.95)}
+.mm-flow .lbl{font-size:11.5px; font-weight:900; color:#8FB4FF; letter-spacing:.02em; margin-right:3px}
+.mm-flow .st{display:inline-flex; align-items:center; gap:5px; font-size:11.6px; font-weight:800;
+  color:#EAF2FF; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+  border-radius:9px; padding:5px 9px}
+.mm-flow .ar{color:#6E9BF5; font-weight:900; font-size:12px}
+
+/* ---------- 목차 ---------- */
+.mm-toc{border:1px solid var(--mm-line); border-radius:16px; padding:14px 14px 13px; margin:0 0 18px;
+  background:linear-gradient(180deg,#FBFCFF 0%,#F2F7FE 100%);
+  box-shadow:0 12px 26px -24px rgba(15,23,42,.85)}
+.mm-toc-h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 0 11px}
+.mm-toc-h .t{font-size:13.4px; font-weight:900; color:var(--mm-navy)}
+.mm-toc-h .s{font-size:11.4px; font-weight:700; color:var(--mm-tx2)}
+.mm-toc-g{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+@media(max-width:900px){.mm-toc-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mm-toc-g{grid-template-columns:1fr}}
+.mm-toc-a{display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border-radius:11px;
+  background:#fff; border:1px solid var(--mm-line); color:var(--mm-navy);
+  font-size:12.1px; font-weight:750; line-height:1.45; transition:all .16s}
+.mm-toc-a:hover{border-color:#B9CDF2; background:#F5F9FF; transform:translateY(-1px);
+  box-shadow:0 10px 20px -16px rgba(11,27,51,.9)}
+.mm-toc-n{flex:0 0 auto; width:20px; height:20px; margin-top:1px; border-radius:6px;
+  background:#EAF1FF; color:var(--mm-blue); font-size:11px; font-weight:900;
+  display:flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums}
+
+/* ---------- 항목 카드 (15개) ---------- */
+.mm-card{border:1px solid var(--mm-line); border-radius:16px; background:#fff; margin:0 0 16px;
+  overflow:hidden; scroll-margin-top:86px;
+  box-shadow:0 12px 30px -26px rgba(15,23,42,.9)}
+.mm-ch{display:flex; align-items:flex-start; gap:10px; padding:13px 15px;
+  background:linear-gradient(180deg,#FBFDFF 0%,#F1F6FE 100%);
+  border-bottom:1px solid var(--mm-line)}
+.mm-num{flex:0 0 auto; min-width:27px; height:27px; border-radius:8px; color:#fff;
+  background:linear-gradient(160deg,#12294A,#0B1B33);
+  font-size:12.5px; font-weight:900; display:flex; align-items:center; justify-content:center;
+  font-variant-numeric:tabular-nums; box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.mm-title{margin:0; font-size:14.8px; font-weight:900; color:var(--mm-navy);
+  line-height:1.45; letter-spacing:-.025em}
+.mm-tag{margin-left:auto; flex:0 0 auto; font-size:10.4px; font-weight:850; color:#1D4ED8;
+  background:#EEF4FF; border:1px solid #D6E4FF; border-radius:999px; padding:2px 8px; white-space:nowrap}
+.mm-up{flex:0 0 auto; font-size:10.5px; font-weight:850; color:#64748B; background:#fff;
+  border:1px solid var(--mm-line); border-radius:7px; padding:3px 7px; cursor:pointer;
+  transition:all .15s; white-space:nowrap}
+.mm-up:hover{color:#1D4ED8; border-color:#B9CDF2; background:#F5F9FF}
+.mm-cb{padding:14px 15px 16px}
+
+/* ---------- 위계 : 중항목 / 소항목 / 본문 ---------- */
+.mm-h3{display:flex; align-items:center; gap:7px; margin:17px 0 9px;
+  font-size:13.3px; font-weight:900; color:#12294A; letter-spacing:-.02em}
+.mm-h3:first-child{margin-top:0}
+.mm-h3::before{content:""; width:4px; height:14px; border-radius:2px; flex:0 0 auto;
+  background:linear-gradient(180deg,#1E5EFF,#7EB0FF)}
+.mm-h4{margin:13px 0 6px; font-size:12.4px; font-weight:850; color:#1D4ED8; letter-spacing:-.02em}
+.mm-p{margin:0 0 8px; font-size:12.6px; line-height:1.8; color:var(--mm-tx)}
+.mm-p:last-child{margin-bottom:0}
+.mm-p b,.mm-li b,.mm-tb b{color:#0F172A; font-weight:850}
+.mm-sm{font-size:11.7px; color:var(--mm-tx2); font-weight:700}
+
+/* ---------- 리스트 ---------- */
+.mm-ul,.mm-ol{margin:0 0 9px; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px}
+.mm-ul:last-child,.mm-ol:last-child{margin-bottom:0}
+.mm-ul>li,.mm-ol>li{position:relative; padding-left:17px; font-size:12.5px; line-height:1.75; color:var(--mm-tx)}
+.mm-ul>li::before{content:""; position:absolute; left:4px; top:8.5px; width:5px; height:5px;
+  border-radius:50%; background:#9DB6E0}
+.mm-ol{counter-reset:mmc}
+.mm-ol>li{counter-increment:mmc; padding-left:23px}
+.mm-ol>li::before{content:counter(mmc); position:absolute; left:0; top:2px;
+  width:17px; height:17px; border-radius:5px; background:#EAF1FF; color:#1E5EFF;
+  font-size:10.5px; font-weight:900; display:flex; align-items:center; justify-content:center;
+  font-variant-numeric:tabular-nums}
+.mm-ol.strong>li{padding-top:1px; padding-bottom:1px}
+
+/* ---------- 안내 박스 ---------- */
+.mm-note{margin:9px 0; padding:10px 12px; border-radius:11px; border:1px solid;
+  font-size:12.3px; line-height:1.75}
+.mm-note.i{background:#F1F6FF; border-color:#D6E4FF; color:#1E3A8A}
+.mm-note.w{background:#FFF9EC; border-color:#F2CF8B; color:#8A4B08}
+.mm-note.o{background:#EDFAF2; border-color:#A7E0BF; color:#0F5C31}
+.mm-note.r{background:#FDF0EE; border-color:#F3B7B1; color:#8C2318}
+.mm-note .nt{display:block; font-weight:900; margin-bottom:2px; font-size:12.4px}
+.mm-quote{margin:9px 0; padding:11px 12px; border-radius:11px; border:1px dashed #CBD5E1;
+  background:#F8FAFD; font-size:12.2px; line-height:1.8; color:#334155; white-space:pre-wrap}
+
+/* ---------- 표 ---------- */
+.mm-tbwrap{margin:8px 0 10px; border:1px solid var(--mm-line); border-radius:12px; overflow:auto;
+  -webkit-overflow-scrolling:touch}
+table.mm-tb{width:100%; border-collapse:collapse; background:#fff; font-size:12.1px; min-width:480px}
+table.mm-tb thead th{background:#F1F5FC; color:#274060; font-weight:850; font-size:11.7px;
+  text-align:left; padding:8px 10px; border-bottom:1px solid var(--mm-line);
+  letter-spacing:-.01em; vertical-align:middle}
+table.mm-tb td{padding:8px 10px; border-bottom:1px solid var(--mm-line2);
+  vertical-align:top; line-height:1.72; color:#334155}
+table.mm-tb tbody tr:last-child td{border-bottom:0}
+table.mm-tb tbody tr:nth-child(even) td{background:#FBFDFF}
+table.mm-tb td.n{width:36px; text-align:center; color:#94A3B8; font-weight:850;
+  font-variant-numeric:tabular-nums}
+table.mm-tb td.k{font-weight:850; color:#0F172A}
+table.mm-tb td.k2{font-weight:850; color:#1D4ED8}
+table.mm-tb .sub{display:block; font-size:11px; font-weight:700; color:#94A3B8; margin-top:1px}
+
+/* ---------- 작은 라벨 ---------- */
+.mm-chip{display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px;
+  font-weight:850; border:1px solid; margin:0 2px 2px 0; white-space:nowrap}
+.mm-chip.b{background:#EEF4FF; border-color:#D6E4FF; color:#1D4ED8}
+.mm-chip.g{background:#EDFAF2; border-color:#A7E0BF; color:#0F7A3D}
+.mm-chip.y{background:#FFF7E8; border-color:#F2CF8B; color:#8A4B08}
+.mm-chip.r{background:#FDECEA; border-color:#F3B7B1; color:#8C2318}
+
+/* ---------- 하단 마무리 ---------- */
+.mm-foot{margin:4px 0 0; padding:12px 14px; border-radius:13px;
+  background:linear-gradient(180deg,#FBFCFF,#F4F8FE); border:1px solid var(--mm-line);
+  font-size:12.2px; line-height:1.8; color:#475569}
+.mm-foot b{color:#0F172A; font-weight:850}
+</style>
+
   <!-- [v9.9] 사용 매뉴얼 (v6.0: 상단 버튼으로 여는 전용 화면) -->
   <section class="step manual-page" id="manualSec">
     <div class="step-hd">
@@ -379,17 +515,720 @@ td.xc-cell::after{content:" 📌";font-size:10.5px;font-weight:900;color:#B45309
       <div class="chev" title="접기/펼치기"><span class="a">▼</span></div>
     </div>
     <div class="step-bd">
-      <div class="note info" style="margin:0 0 8px">
-        <b>① 스냅샷</b> → <b>② 1단계(세금계산서 DB 생성)</b> → <b>③ 2단계(엑셀양식 기록)</b> →
-        <b>④ 예외 등록</b> → <b>⑤ 3단계 최종 확정</b> → <b>⑥ 엑셀 파일 홈택스 업로드</b>
-      </div>
-      <div id="manualBody"></div>
-      <div class="note" style="margin-top:8px">
-        <b>중요</b> · 시간 제한으로 끊기는 문제는 v9.9에서 <b>브라우저가 자동으로 이어서 호출</b>하는 방식으로 바뀌었습니다.
-        1단계를 누른 뒤 창을 닫지 마세요(닫아도 서버 트리거가 이어받습니다). 남은 건이 0이 될 때까지 자동 반복됩니다.
+      <div class="mm" id="manualV2">
+
+        <!-- ===== 6단계 리본 ===== -->
+        <div class="mm-flow">
+          <span class="lbl">FLOW</span>
+          <span class="st">① 스냅샷</span><span class="ar">→</span>
+          <span class="st">② 1단계 (세금계산서 DB 생성)</span><span class="ar">→</span>
+          <span class="st">③ 2단계 (엑셀양식 기록)</span><span class="ar">→</span>
+          <span class="st">④ 예외 등록</span><span class="ar">→</span>
+          <span class="st">⑤ 3단계 최종 확정</span><span class="ar">→</span>
+          <span class="st">⑥ 엑셀 파일 홈택스 업로드</span>
+        </div>
+
+        <!-- ===== 목차 (1~15) ===== -->
+        <div class="mm-toc" id="mmToc">
+          <div class="mm-toc-h">
+            <span class="t">📑 목차</span>
+            <span class="s">항목을 누르면 바로 이동합니다</span>
+          </div>
+          <div class="mm-toc-g">
+            <a class="mm-toc-a" href="#mm1" data-mm-go="mm1"><span class="mm-toc-n">1</span><span>업무 Flow 설명</span></a>
+            <a class="mm-toc-a" href="#mm2" data-mm-go="mm2"><span class="mm-toc-n">2</span><span>예외 유형 정리</span></a>
+            <a class="mm-toc-a" href="#mm3" data-mm-go="mm3"><span class="mm-toc-n">3</span><span>📌 예외발행 거래처 설명</span></a>
+            <a class="mm-toc-a" href="#mm4" data-mm-go="mm4"><span class="mm-toc-n">4</span><span>예외 등록 방법 2가지</span></a>
+            <a class="mm-toc-a" href="#mm5" data-mm-go="mm5"><span class="mm-toc-n">5</span><span>보류 → 귀속월 발행 처리 4단계</span></a>
+            <a class="mm-toc-a" href="#mm6" data-mm-go="mm6"><span class="mm-toc-n">6</span><span>📤 임시 보기 / ♻️ 원복 기능 설명</span></a>
+            <a class="mm-toc-a" href="#mm7" data-mm-go="mm7"><span class="mm-toc-n">7</span><span>예외 관리 버튼 설명</span></a>
+            <a class="mm-toc-a" href="#mm8" data-mm-go="mm8"><span class="mm-toc-n">8</span><span>🧹 이전 예외 지우기 설명</span></a>
+            <a class="mm-toc-a" href="#mm9" data-mm-go="mm9"><span class="mm-toc-n">9</span><span>두 버튼 비교 (⑤ 발행 100% 복구 vs 🧹 이전 예외 지우기)</span></a>
+            <a class="mm-toc-a" href="#mm10" data-mm-go="mm10"><span class="mm-toc-n">10</span><span>발행비율 관련 설명</span></a>
+            <a class="mm-toc-a" href="#mm11" data-mm-go="mm11"><span class="mm-toc-n">11</span><span>전자세금계산서 수신 이메일 규칙</span></a>
+            <a class="mm-toc-a" href="#mm12" data-mm-go="mm12"><span class="mm-toc-n">12</span><span>복수 사업자번호 예외적 시트 등록/적용</span></a>
+            <a class="mm-toc-a" href="#mm13" data-mm-go="mm13"><span class="mm-toc-n">13</span><span>일괄 세금계산서 처리 절차 (예: 한맥상사)</span></a>
+            <a class="mm-toc-a" href="#mm14" data-mm-go="mm14"><span class="mm-toc-n">14</span><span>기타 버튼들 설명</span></a>
+            <a class="mm-toc-a" href="#mm15" data-mm-go="mm15"><span class="mm-toc-n">15</span><span>자주 묻는 질문</span></a>
+          </div>
+        </div>
+
+        <!-- ================= 1 ================= -->
+        <section class="mm-card" id="mm1">
+          <div class="mm-ch">
+            <div class="mm-num">1</div>
+            <h3 class="mm-title">업무 Flow</h3>
+            <span class="mm-tag">기본 순서</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:60px">단계</th><th>할 일</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td>집계월을 고르고 <b>[0 스냅샷 조회]</b>로 이번 달 출고 기준치(건수·고유거래처·박스·금액)를 고정합니다. 이 숫자가 마지막 누락검증의 기준입니다.</td></tr>
+                  <tr><td class="n">2</td><td><b>[1 노션 세금계산서 DB 자동화]</b> → <b>[진단]</b>으로 대상 건수를 확인한 뒤 <b>[1단계 실행]</b>을 누릅니다. 남은 건은 화면이 자동으로 이어서 처리합니다.</td></tr>
+                  <tr><td class="n">3</td><td><b>[2 홈택스 엑셀양식 초안]</b> → <b>[미리보기]</b>로 거래처 합산을 확인한 뒤 <b>[2단계 실행]</b>으로 시트에 기록합니다. 여기서부터는 "고유 거래처 1행" 기준으로 보입니다.</td></tr>
+                  <tr><td class="n">4</td><td><b>[E 예외 처리]</b>에서 유형을 골라 예외를 등록합니다. 납품건을 골라야 하는 유형은 <b>[납품건 선택]</b> 목록에서 체크하면 아래 <b>[선택한 납품건]</b> 칸에 ID가 자동으로 채워집니다.</td></tr>
+                  <tr><td class="n">5</td><td><b>[E 예외 처리]</b> → <b>[보류 통합 관리]</b>에서 보류된 건을 최초 스냅샷 그대로 불러와 실제 발행 수량·금액으로 확정합니다. 원월(귀속월)은 바뀌지 않습니다.</td></tr>
+                  <tr><td class="n">6</td><td><b>[3 최종 확정 + 시트 기록]</b>을 누르면 엑셀업로드양식을 다시 쓰고, 발행이력·월별 이슈사항을 남깁니다. 아래 <b>[누락 검증]</b>에서 모든 칸이 <b>=</b> 이면 누락이 없습니다.</td></tr>
+                  <tr><td class="n">7</td><td>엑셀 파일을 <b>홈택스</b>에 업로드합니다.</td></tr>
+                  <tr><td class="n">8</td><td><b>[R 발행률·차액 리포트]</b>에서 월/분기/반기/연도 발행률을 확인합니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mm-h3">1-1 · 매달 반복하는 체크리스트</div>
+            <p class="mm-p mm-sm">인쇄해서 붙여두세요.</p>
+            <ol class="mm-ol strong">
+              <li>집계월을 <b>이번 달</b>로 맞춘다.</li>
+              <li><b>[📌 예외발행 거래처]</b>를 열어 이번 달 특이 거래처가 모두 들어있는지 확인한다. (신규 거래처 추가)</li>
+              <li><b>[0 출고 스냅샷]</b> 조회 → 건수·박스·금액을 메모한다 (마지막 누락 검증의 기준).</li>
+              <li><b>[1 세금계산서 DB]</b> 진단 → 실행. 남은 건은 자동으로 이어서 처리된다.</li>
+              <li><b>[2 엑셀 초안]</b> 미리보기 → 실행.</li>
+              <li><b>[E 예외 처리]</b> — 노란색 거래처를 위에서부터 하나씩 처리. 보류는 <b>[보류 통합 관리]</b>에서 해소.</li>
+              <li><b>[3 최종 발행]</b> → 누락 검증이 전부 <b>=</b> 인지 확인. 하나라도 <b>≠</b>면 그 거래처를 다시 본다.</li>
+              <li>엑셀 파일을 <b>홈택스</b>에 업로드.</li>
+              <li><b>[R 발행률 리포트]</b>로 월 발행률·차액 확인.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================= 2 ================= -->
+        <section class="mm-card" id="mm2">
+          <div class="mm-ch">
+            <div class="mm-num">2</div>
+            <h3 class="mm-title">예외 유형 정리</h3>
+            <span class="mm-tag">유형 5종</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-note i">
+              <span class="nt">유형 5종 한 줄 요약</span>
+              <b>① 발행보류</b> · <b>② 거래처 전체 제외</b>(고정 거래처) · <b>③ 거래처 수정발행</b>(수량/금액/비율, 분수 지원) · <b>④ 기발행완료</b>(납품건별 제외) · <b>⑤</b> 금액 추가 발행은 <b>③으로 통합</b>(총액 입력). 구 유형(HOLD/SET_QTY 등)으로 저장된 예외도 그대로 작동합니다.
+            </div>
+            <ul class="mm-ul">
+              <li><b>[E 예외 처리]</b>가 두 칸으로 나뉩니다 : <b>① 계산서 수정발행</b>(거래처 검색 → 출고건/박스/금액/발행박스 자동 연동 → 유형 선택 → 값 입력) / <b>② 행 수정</b>(리스트 <b>[✎ 수정]</b> 클릭 시 열림).</li>
+              <li><b>④ 기발행완료</b> 선택 시 거래처의 납품건(페이지) 목록이 체크박스로 표시되어 건별 제외가 가능합니다.</li>
+            </ul>
+
+            <div class="mm-h3">2-1 · 🎈 유형 4가지 — 아들도 따라하는 사용법</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:150px">유형</th><th>언제 쓰나 / 설명</th><th style="width:210px">누르는 순서</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="n">1</td>
+                    <td class="k">① 발행보류<br><span class="mm-sm">(귀속월 발행처리)</span></td>
+                    <td>이번 달엔 계산서를 안 쓰고, 다음에 쓸 거예요. 대신 "9월 출고니까 9월 계산서"라는 딱지는 그대로 붙여둡니다.</td>
+                    <td>거래처 고르고 → 유형 ① → <b>[예외 등록]</b>. 납품건을 일부만 고르면 "그 건만 보류"도 됩니다.</td>
+                  </tr>
+                  <tr>
+                    <td class="n">2</td>
+                    <td class="k">② 거래처 전체 제외</td>
+                    <td>이 회사는 이번 달 계산서를 아예 안 씁니다. 통째로 빼는 거예요.</td>
+                    <td>거래처 고르고 → 유형 ② → (매달 반복되는 곳이면) <b>[고정 거래처로 저장]</b> 체크 → <b>[예외 등록]</b>.</td>
+                  </tr>
+                  <tr>
+                    <td class="n">3</td>
+                    <td class="k">③ 거래처 수정발행<br><span class="mm-sm">(수량/금액/비율)</span></td>
+                    <td>30박스 중 20박스만 계산서를 쓴다? 그럼 20을 적으면 됩니다. 2/3처럼 비율로 적어도 되고, 그러면 박스와 금액을 컴퓨터가 같이 계산해 줍니다.</td>
+                    <td>거래처 고르고 → 유형 ③ → 발행수량·발행금액·발행비율 중 원하는 것만 입력 → 미리보기 두 줄(박스/금액) 확인 → <b>[예외 등록]</b>.</td>
+                  </tr>
+                  <tr>
+                    <td class="n">4</td>
+                    <td class="k">④ 기발행완료<br><span class="mm-sm">(납품 건별 제외)</span></td>
+                    <td>손님이 급해서 우리가 그 건만 미리 계산서를 써줬어요. 그러면 그 건은 이번 자동발행에서 빼야겠죠? 그 건만 콕 집어 체크하는 겁니다.</td>
+                    <td>거래처 고르고 → 유형 ④ → 납품건 목록에서 이미 발행한 건 체크 → <b>[예외 등록]</b>. 발행률에는 "발행함"으로 잡힙니다.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mm-h3">2-2 · ⑤ 발행 100% 복구 — 한 업체만 되살리기</div>
+            <p class="mm-p"><b>언제 쓰나요?</b> 특정 업체(예: 수창)가 예외 처리 때문에 발행률이 <b>0%</b>로 보이거나 실제보다 훨씬 적게 나올 때, 그 업체만 원래대로(<b>100%</b>) 되돌리는 기능입니다.</p>
+
+            <div class="mm-h4">방법 A — 리스트에서 바로 (가장 빠름)</div>
+            <ol class="mm-ol">
+              <li><b>[E 예외 처리]</b> 단계로 이동합니다.</li>
+              <li><b>📋 등록 예외 리스트</b>(고정거래처 즐겨찾기)에서 되살릴 업체 행을 찾습니다.</li>
+              <li>그 행의 <b>[✅ 100% 복구]</b> 버튼을 누릅니다.</li>
+              <li>확인창이 뜨면 <b>[확인]</b>을 누릅니다. → 화면 아래에 결과 메시지가 뜨고 리스트가 자동으로 새로 고쳐집니다.</li>
+            </ol>
+
+            <div class="mm-h4">방법 B — 행 수정 패널에서 (⑤ 유형 선택)</div>
+            <ol class="mm-ol">
+              <li><b>[E 예외 처리]</b> → <b>📋 등록 예외 리스트</b> → 되살릴 업체 행의 <b>[✎ 수정]</b>을 누릅니다.</li>
+              <li>패널에서 <b>[✎ 행 수정]</b> 옆 거래처명이 그 업체인지 확인합니다.</li>
+              <li>유형 선택에서 <b>「⑤ 발행 100% 복구 (예외 처리된 항목을 100%로 되돌린다)」</b>를 고릅니다.</li>
+              <li><b>[예외 등록]</b> 버튼을 누릅니다. (⑤를 고르면 이 버튼이 「복구 실행」 역할을 합니다 — 다른 유형을 고르면 예전과 똑같이 예외 등록으로 동작합니다.)</li>
+              <li>확인창에서 <b>[확인]</b> → 패널이 닫히고 결과 메시지가 뜹니다.</li>
+            </ol>
+            <div class="mm-note o">
+              <span class="nt">두 방법은 완전히 같은 기능입니다</span>
+              어느 쪽을 눌러도 결과·기록 방식·계산 결과가 동일합니다.
+            </div>
+
+            <div class="mm-h3">실제로 무슨 일이 일어나나 (코드 기준)</div>
+            <ul class="mm-ul">
+              <li>예외조정 시트에서 그 거래처의 <b>상태 = 「활성」</b> 행만 골라, <b>11번째 열(상태)</b>을 <b>「취소」</b>로 바꿉니다. 기존 <b>[취소]</b> 버튼과 완전히 같은 기록 방식입니다 — 계산 엔진은 바뀌지 않습니다.</li>
+              <li>계산 엔진은 <b>「활성」</b> 행만 적용하므로, 취소된 순간 그 업체는 <b>예외 0건 = 발행률 100%</b>가 됩니다.</li>
+              <li>결과 메시지 예 : <span class="mm-chip g">✅ 수창 — 2026-12 활성 예외 2건을 취소(=발행 100% 복구)했습니다.</span></li>
+            </ul>
+
+            <div class="mm-h3">2-3 · ⚠️ 다른 달 예외가 남아 있을 때 (중요)</div>
+            <p class="mm-p">3단계 계산은 <b>월을 구분하지 않고 거래처명으로</b> 활성 예외를 적용합니다. 그래서 지난달에 등록한 활성 예외가 남아 있으면 이번 달만 취소해도 100%가 되지 않습니다. 이때는 확인창이 한 번 더 뜹니다.</p>
+            <div class="mm-quote">화면 문구 : 「다른 달(2026-11)에도 활성 예외가 있습니다. 100% 복구를 완성하려면 이 행들도 취소해야 합니다. 함께 할까요?」</div>
+            <div class="mm-note w">
+              <span class="nt">확인 / 취소의 차이</span>
+              <b>[확인]</b>을 누르면 그 달의 활성 예외까지 함께 취소해 진짜 100%가 됩니다. <b>[취소]</b>를 누르면 이번 달만 취소된 상태로 남습니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 3 ================= -->
+        <section class="mm-card" id="mm3">
+          <div class="mm-ch">
+            <div class="mm-num">3</div>
+            <h3 class="mm-title">📌 예외발행 거래처 — 무엇이고, 무엇이 아닌가</h3>
+            <span class="mm-tag">명단 vs 실제 처리</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-note i">
+              <span class="nt">무엇인가</span>
+              “이 거래처는 발행 방식이 남들과 다르다”는 사실을 적어두는 <b>공책</b>입니다. <b>거래처명 · 이슈 내용 · 사유 · 유형(4가지) · 발행비율</b>을 저장합니다.
+            </div>
+            <div class="mm-note r">
+              <span class="nt">무엇이 아닌가</span>
+              이 명단은 세금계산서 금액을 <b>스스로 바꾸지 않습니다.</b> 자동 등록·자동 제외·자동 발행은 없습니다. 명단에 있다는 이유만으로 이번 달 발행에서 빠지지 않습니다. 실제 처리는 반드시 <b>[E 예외 처리]</b>에서 사용자가 <b>[예외 등록]</b>을 눌러야 반영됩니다. 기존 <b>📌 고정 거래처</b>(거래처 전체 제외) 목록과도 완전히 분리되어 있어 서로 영향을 주지 않습니다.
+            </div>
+
+            <div class="mm-h3">등록하는 법</div>
+            <ol class="mm-ol">
+              <li>상단 1줄 맨 앞 <b>[📌 예외발행 거래처]</b>를 누릅니다.</li>
+              <li><b>[거래처명 검색]</b> 칸에 이름을 입력하면 노션 거래처 DB 전체에서 후보가 뜹니다(이번 달 출고 거래처도 함께).</li>
+              <li>유형을 고릅니다 — <b>① 발행보류 ② 거래처 전체 제외 ③ 거래처 수정발행 ④ 기발행완료</b>.</li>
+              <li>③을 골랐다면 발행비율을 적습니다. <b>2/3, 0.6667, 66%</b> 모두 됩니다.</li>
+              <li>이슈 내용 / 사유를 적고 <b>[저장]</b>. 같은 거래처를 다시 저장하면 새 줄이 생기지 않고 그 줄이 갱신됩니다.</li>
+            </ol>
+
+            <div class="mm-h3">이 명단이 화면에서 하는 일 — 노란색으로 구분</div>
+            <ul class="mm-ul">
+              <li>등록한 거래처는 <b>0 출고 스냅샷 · 1 세금계산서 DB · 2 엑셀 초안 · E 예외 처리 · 3 최종 발행</b> 리스트에서 <b>노란 음영 + 📌 표시</b>로 일반 거래처와 구분됩니다. <span class="mm-sm">(표시만 하며 계산에는 관여하지 않습니다)</span></li>
+              <li><b>[① 패널에 채우기]</b> — ① 계산서 수정발행 입력칸(거래처·유형·발행비율·발행수량·발행금액)에 <b>값만 미리 채워</b> 줍니다. 채워진 값은 그 자리에서 고칠 수 있고, 마지막에 <b>[예외 등록]</b>을 눌러야 이번 달에 반영됩니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= 4 ================= -->
+        <section class="mm-card" id="mm4">
+          <div class="mm-ch">
+            <div class="mm-num">4</div>
+            <h3 class="mm-title">예외 등록하는 두 가지 입구</h3>
+            <span class="mm-tag">결과는 완전히 같습니다</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:210px">입구</th><th>시작 방식</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">A</td><td class="k2">① 계산서 수정발행</td><td>거래처를 <b>검색해서</b> 고르고 유형을 선택합니다.</td></tr>
+                  <tr><td class="n">B</td><td class="k2">E 예외 처리 리스트의 [✎ 수정]</td><td>그 거래처 정보가 <b>② 행 수정</b> 영역에 채워지며 시작합니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mm-p">두 입구 모두 → <b>거래처 확인</b> → <b>유형 4가지 중 선택</b> → <b>수량/금액/비율 확인</b> → <b>[예외 등록]</b> 순서로 똑같습니다.</p>
+            <div class="mm-note w">
+              <span class="nt">꼭 기억하세요</span>
+              화면에 보이는 리스트는 <b>“거울”</b>입니다. <b>[예외 등록]</b>을 눌러야 그 달에 실제로 반영됩니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 5 ================= -->
+        <section class="mm-card" id="mm5">
+          <div class="mm-ch">
+            <div class="mm-num">5</div>
+            <h3 class="mm-title">보류 → 귀속월 발행 처리 4단계</h3>
+            <span class="mm-tag">원월은 바뀌지 않습니다</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <ol class="mm-ol strong">
+              <li><b>[⏸→✅ 보류 통합 관리]</b>에서 보류 건을 고릅니다.</li>
+              <li><b>[최초 스냅샷 불러오기]</b> → 원래 출고값(건수·박스·금액)이 입력칸에 채워집니다.</li>
+              <li>실제 발행수량 · 실제 발행금액을 거래처 요청대로 고칩니다.</li>
+              <li><b>[보류 → 귀속월 발행 처리]</b> → 원월(귀속월)은 그대로 유지된 채 확정됩니다.</li>
+            </ol>
+            <div class="mm-note o">
+              <span class="nt">해소 이력은 자동으로 남습니다</span>
+              해소 이력(최초값 → 실제값)은 <b>예외조정 시트</b>에 남고, <b>원월 발행률</b>에도 자동 반영됩니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 6 ================= -->
+        <section class="mm-card" id="mm6">
+          <div class="mm-ch">
+            <div class="mm-num">6</div>
+            <h3 class="mm-title">📤 임시 보기 / ♻️ 원복 — 두 곳에서 똑같이</h3>
+            <span class="mm-tag">3원칙 필수</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-h3">어디에 있나</div>
+            <ul class="mm-ul">
+              <li><b>[④ 예외 리스트 보기]</b> 창 위쪽 <span class="mm-sm">(기존 위치)</span></li>
+              <li><b>3 최종 확정 · 발행이력 기록 → [미리보기 (변경 없음)]</b> 바로 옆 <span class="mm-sm">(v10.10에서 새로 추가)</span></li>
+            </ul>
+            <p class="mm-p">두 곳의 버튼은 <b>완전히 같은 기능</b>입니다. 어디를 눌러도 결과가 같습니다.</p>
+
+            <div class="mm-h3">⚠️ 임시 보기 3원칙 <span class="mm-sm">— 이건 꼭 지키세요</span></div>
+            <ol class="mm-ol strong">
+              <li><b>[📤 보류→귀속월 발행처리 리스트 연동]</b> → 시트에는 그 귀속월의 확정분만 보입니다 <span class="mm-sm">(임시 상태)</span>.</li>
+              <li>그 상태에서 시트 내용을 복사해 <b>홈택스에 선택 업로드</b>합니다.</li>
+              <li>끝나면 반드시 <b>[♻️ 원본 전체 재반영(원복)]</b> → 전체 데이터로 복원 확인 → 그 다음 <b>[🔒 최종 발행종료 (월 마감)]</b>.</li>
+            </ol>
+            <div class="mm-note w">
+              <span class="nt">임시 보기 중에는 월 마감이 자동으로 막힙니다</span>
+              서버 가드가 동작합니다. 화면 오른쪽 아래 <b>⚠️ 배너</b>에서 바로 원복도 가능합니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 7 ================= -->
+        <section class="mm-card" id="mm7">
+          <div class="mm-ch">
+            <div class="mm-num">7</div>
+            <h3 class="mm-title">예외 관리 도구 한눈에 — 어디에 어떤 버튼이 있나</h3>
+            <span class="mm-tag">버튼 6종</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:150px">버튼</th><th style="width:245px">위치</th><th>하는 일</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">✎ 수정</td><td>[E 예외 처리] → 📋 등록 예외 리스트 각 행</td><td>그 행의 <b>행 수정 패널</b>을 엽니다(출고박스·출고금액·발행박스·발행금액 표시).</td></tr>
+                  <tr><td class="n">2</td><td class="k">✅ 100% 복구</td><td>같은 행의 [✎ 수정] 왼쪽</td><td>그 거래처 <b>1곳</b>의 활성 예외를 전부 취소해 발행률을 <b>100%</b>로 되돌립니다.</td></tr>
+                  <tr><td class="n">3</td><td class="k">⑤ 발행 100% 복구</td><td>행 수정 패널 → 유형 선택</td><td>위와 <b>완전히 같은 일</b>을 합니다(들어가는 길만 다름). 유형에서 ⑤를 고르고 <b>[예외 등록]</b>을 누르면 됩니다.</td></tr>
+                  <tr><td class="n">4</td><td class="k">🧹 이전 예외 지우기</td><td>① [2 엑셀 초안] 실행 버튼 바로 우측 / ② [E 예외 처리] 상단 🛠 v10.13 예외 관리 도구 안</td><td><b>모든 달</b>(이전 달 포함)의 활성 예외를 전부 취소합니다. 📌 고정 거래처의 「거래처 전체 제외」 행은 <b>보존</b>합니다.</td></tr>
+                  <tr><td class="n">5</td><td class="k">🔍 예외 이력 진단</td><td>[E 예외 처리] → 🛠 예외 관리 도구</td><td><b>읽기 전용.</b> 활성·취소·해소 전체 이력을 등록시각 역순으로 보여주고, 지금 발행을 막는 행을 <b>붉게</b> 표시합니다.</td></tr>
+                  <tr><td class="n">6</td><td class="k">🔗 3곳 저장소 점검/연결</td><td>[E 예외 처리] → 🛠 예외 관리 도구</td><td>📌 고정 목록 · 예외조정 시트 · 예외발행거래처 명단 <b>3곳의 어긋남</b>을 찾아 채웁니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 8 ================= -->
+        <section class="mm-card" id="mm8">
+          <div class="mm-ch">
+            <div class="mm-num">8</div>
+            <h3 class="mm-title">🧹 이전 예외 지우기 — 모든 달의 예외를 한 번에 정리</h3>
+            <span class="mm-tag">전체 리셋</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <p class="mm-p"><b>언제 쓰나요?</b> 지난달·지난 분기에 등록한 예외가 남아 있어서 이번 달 발행률이 이상하게(0% 등) 보일 때, 여러 업체를 <b>한 번에</b> 깨끗하게 리셋하는 기능입니다. 업체 <b>하나만</b> 되살릴 때는 <b>3번(⑤ 발행 100% 복구)</b>을 쓰세요.</p>
+
+            <div class="mm-h3">버튼 위치 — 두 곳에 있습니다 (같은 기능)</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:290px">위치</th><th>설명</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">[2 엑셀 초안] 실행 버튼 바로 오른쪽</td><td>2단계를 실행하기 전에 <b>한 번 눌러 정리</b>하는 용도로 가장 편합니다.</td></tr>
+                  <tr><td class="n">2</td><td class="k">[E 예외 처리] 상단 🛠 v10.13 예외 관리 도구 안</td><td>예외를 보다가 <b>바로 정리</b>할 때 사용합니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mm-h3">누르면 나오는 확인창 (그대로 안내)</div>
+            <div class="mm-quote">🧹 이전 예외 지우기
+
+2026-12 의 활성 예외를 포함해 모든 달(이전 달)의 활성 예외까지 전부 [취소] 처리합니다.
+· 📌 고정 거래처(매달 "거래처 전체 제외" 관리)의 제외 행은 그대로 남깁니다.
+· "해소"된 보류 이력과 정산(CARRY_ISSUE) 이력은 절대 지우지 않습니다.
+
+실행할까요?</div>
+            <div class="mm-note w">
+              <span class="nt">[확인]을 눌러야만 실행됩니다</span>
+              확인(confirm) 없이는 서버가 요청 자체를 거부합니다(실수 방지 잠금장치).
+            </div>
+
+            <div class="mm-h3">실제로 하는 일 (코드 기준)</div>
+            <ul class="mm-ul">
+              <li>예외조정 시트의 <b>모든 집계월</b>을 훑어, <b>상태 = 「활성」</b>인 행을 <b>11번째 열</b>에서 <b>「취소」</b>로 바꿉니다.</li>
+              <li>보존 대상은 아래 표와 같습니다. 지우는 것이 아니라 <b>상태를 「취소」로 바꾸는 것</b>이라 이력은 남습니다.</li>
+              <li>결과 메시지 예 : <span class="mm-chip g">🧹 전체 월 — 활성 예외 7건을 지웠고, 📌 고정 거래처 제외행 2건(○○, △△)은 그대로 남겼습니다.</span></li>
+            </ul>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:330px">대상</th><th>결과</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">상태 = 「활성」인 일반 예외 (모든 달)</td><td><span class="mm-chip r">취소 처리</span> 발행에 더 이상 영향 없음</td></tr>
+                  <tr><td class="n">2</td><td class="k">📌 고정 거래처의 「② 거래처 전체 제외 / ② 고정 거래처」 행</td><td><span class="mm-chip g">보존</span> 매달 자동으로 제외되어야 하는 설정이라 남깁니다</td></tr>
+                  <tr><td class="n">3</td><td class="k">상태 = 「해소」 행 (보류 해소 이력)</td><td><span class="mm-chip g">보존</span></td></tr>
+                  <tr><td class="n">4</td><td class="k">상태 = 「취소」 행 (이미 지운 이력)</td><td><span class="mm-chip g">보존</span></td></tr>
+                  <tr><td class="n">5</td><td class="k">유형 = CARRY_ISSUE (보류분 귀속 발행 정산)</td><td><span class="mm-chip g">보존</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mm-note w">
+              <span class="nt">⚠️ 실행 후에는 반드시 재실행</span>
+              <b>[3 최종 발행]</b>(또는 <b>[2 엑셀 초안]</b>)을 다시 실행해야 엑셀업로드양식에 반영됩니다. 예외를 지우는 것만으로는 시트 숫자가 바뀌지 않습니다.
+            </div>
+            <div class="mm-note o">
+              <span class="nt">↩️ 실수로 지웠다면?</span>
+              삭제가 아니라 상태를 「취소」로 바꾼 것이므로 되돌릴 수 있습니다. 예외조정 시트에서 해당 행의 <b>상태 셀을 「활성」</b>으로 직접 고치면 원래대로 돌아옵니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 9 ================= -->
+        <section class="mm-card" id="mm9">
+          <div class="mm-ch">
+            <div class="mm-num">9</div>
+            <h3 class="mm-title">두 버튼 비교 — 언제 무엇을 쓰나</h3>
+            <span class="mm-tag">⑤ vs 🧹</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:110px">구분</th><th>⑤ 발행 100% 복구</th><th>🧹 이전 예외 지우기</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">대상</td><td>거래처 <b>1곳만</b></td><td><b>모든 거래처</b></td></tr>
+                  <tr><td class="n">2</td><td class="k">범위(달)</td><td>선택한 집계월 (다른 달은 확인창에서 선택)</td><td><b>모든 달</b>(이전 달 포함)</td></tr>
+                  <tr><td class="n">3</td><td class="k">보존</td><td>해소 · 취소 · CARRY_ISSUE 이력</td><td>해소 · 취소 · CARRY_ISSUE <b>+ 📌 고정 거래처 제외행</b></td></tr>
+                  <tr><td class="n">4</td><td class="k">쓰는 때</td><td>「수창만 0%예요」처럼 <b>한 업체</b>가 이상할 때</td><td>「이번 달 전체가 이상해요」처럼 <b>전체를 리셋</b>할 때</td></tr>
+                  <tr><td class="n">5</td><td class="k">확인창</td><td>1회 (+ 다른 달이 있으면 1회 더)</td><td>1회</td></tr>
+                  <tr><td class="n">6</td><td class="k">결과 확인</td><td colspan="2">등록 예외 리스트가 <b>자동 새로고침</b>되고, <b>🔍 예외 이력 진단</b>을 다시 눌러 <b>붉은 행이 사라졌는지</b> 확인합니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 10 ================= -->
+        <section class="mm-card" id="mm10">
+          <div class="mm-ch">
+            <div class="mm-num">10</div>
+            <h3 class="mm-title">발행비율 — 계산값이 메시지 칸에 나옵니다</h3>
+            <span class="mm-tag">박스·금액 동시 표시</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-h3">① 발행비율을 넣으면 실제 발행 박스와 금액이 계산됩니다</div>
+            <p class="mm-p"><b>[E 예외 처리]</b> → <b>① 계산서 수정발행</b>에서 거래처를 고르면 그 거래처 단가와 함께 <b>출고박스·출고금액</b>이 보입니다. 여기에 발행비율을 넣으면 아래 메시지 칸에 실제 발행 박스와 금액이 계산되어 표시됩니다.</p>
+            <div class="mm-quote">예) 단가 140,000원 · 출고 25박스 / 3,500,000원 에서 비율 2/3 입력 →
+· 발행수량 = 25 × 2/3 = 16.67 → 16박스 (버림)
+· 발행금액 = 16박스 × 140,000원 = 2,240,000원</div>
+            <p class="mm-p mm-sm">계산값은 참고용이며, 직접 고쳐서 등록해도 됩니다.</p>
+
+            <div class="mm-h3">② “박스 계산”과 “금액 계산”이 두 줄로 동시에 보입니다</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:90px">구분</th><th>표시 내용</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">예전</td><td>출고박스 30 × 2/3 = 20 → 20 (버림) <span class="mm-sm">← 박스만 보였습니다.</span></td></tr>
+                  <tr><td class="n">2</td><td class="k2">지금</td><td>그 아래에 <b>“출고금액 1,200,000원 × 2/3 = 800,000원 → 800,000원 (버림)”</b> 이 <b>파란 글씨</b>로 한 줄 더 나옵니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mm-p">그래서 두 숫자(<b>발행수량 20박스 / 발행금액 800,000원</b>)를 눈으로 확인한 뒤 <b>[예외 등록]</b>만 누르면 됩니다. 머리로 계산할 필요가 없습니다.</p>
+            <div class="mm-note i">
+              <span class="nt">비율 표기 3가지 모두 가능</span>
+              <b>2/3</b> 같은 분수, <b>0.6667</b> 같은 소수, <b>66%</b> 같은 퍼센트 모두 됩니다. 결과는 항상 <b>소수점 아래를 버립니다.</b>
+            </div>
+
+            <div class="mm-h3">③ ② 행 수정이 ① 계산서 수정발행과 “완전히 똑같아”졌습니다</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:44px">No.</th><th style="width:90px">구분</th><th>내용</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">예전</td><td>행 수정 칸에는 “수량 지정, 금액 수정(총액), 금액 추가, 수량 비율, 발행 보류, 거래처 전체 제외, 납품건 제외(자동분해)” <b>7가지</b>가 있어서 ①과 말이 달랐고, 실제로도 계산이 어긋났습니다.</td></tr>
+                  <tr><td class="n">2</td><td class="k2">지금</td><td>유형이 <b>① 발행보류 / ② 거래처 전체 제외 / ③ 거래처 수정발행 / ④ 기발행완료</b> — 딱 <b>4가지</b>로 ①과 동일합니다. 선택하면 기능도 똑같이 움직입니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="mm-ul">
+              <li><b>④ 기발행완료</b>를 고르면 ①과 똑같이 그 거래처의 <b>납품건 목록이 체크박스</b>로 나옵니다. 이미 발행한 건만 체크 → <b>[예외 등록]</b> 하면 그 건만 일괄발행에서 빠집니다.</li>
+              <li><b>시작점만 다릅니다</b> : ①은 거래처를 “검색”해서 시작, ②는 리스트에서 <b>[✎ 수정]</b>을 눌러 시작. 그 다음은 같은 길입니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= 11 ================= -->
+        <section class="mm-card" id="mm11">
+          <div class="mm-ch">
+            <div class="mm-num">11</div>
+            <h3 class="mm-title">전자세금계산서 수신 이메일 배치 규칙</h3>
+            <span class="mm-tag">R열 · S열</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <p class="mm-p">거래처 DB의 <b>이메일</b>과 <b>이메일 2</b> 값에 따라, 「엑셀업로드양식」 시트의 <b>R열(공급받는자 이메일1)</b> · <b>S열(공급받는자 이메일2)</b> 에 어떤 주소가 들어가는지 정리한 표입니다. 두 칸에 서로 다른 주소가 들어가면 홈택스는 <b>두 주소 모두로</b> 전자세금계산서를 발송합니다. 그래서 “전자세금계산서 전용 주소”와 “일반 사무용 주소”를 한 번의 발행으로 둘 다 받게 할 수 있습니다.</p>
+
+            <div class="mm-h3">CASE별 적용표 <span class="mm-sm">(실제 코드 동작과 1:1 동일)</span></div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:40px">No.</th><th style="width:130px">CASE</th><th>노션 거래처 DB / 이메일</th><th>노션 거래처 DB / 이메일 2</th><th>엑셀 R열<br><span class="sub">공급받는자 이메일1</span></th><th>엑셀 S열<br><span class="sub">공급받는자 이메일2</span></th><th style="width:135px">홈택스 실제 발송</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="n">1</td>
+                    <td class="k">CASE 1<br><span class="mm-sm">요청하신 분리 케이스</span></td>
+                    <td>있음 <span class="mm-sm">office@A.com</span></td>
+                    <td>있음 <span class="mm-sm">tax@A.com</span></td>
+                    <td><b>tax@A.com</b><br><span class="mm-sm">이메일 2 우선</span></td>
+                    <td><b>office@A.com</b><br><span class="mm-sm">이메일</span></td>
+                    <td><span class="mm-chip b">두 주소 모두</span><span class="mm-sm">전용 + 사무용</span></td>
+                  </tr>
+                  <tr>
+                    <td class="n">2</td>
+                    <td class="k">CASE 2<br><span class="mm-sm">가장 흔한 상태 · 기존과 100% 동일</span></td>
+                    <td>있음 <span class="mm-sm">office@A.com</span></td>
+                    <td>없음 <span class="mm-sm">(빈칸)</span></td>
+                    <td><b>office@A.com</b></td>
+                    <td>빈칸</td>
+                    <td><span class="mm-chip g">1곳만</span><span class="mm-sm">office@A.com</span></td>
+                  </tr>
+                  <tr>
+                    <td class="n">3</td>
+                    <td class="k">CASE 3<br><span class="mm-sm">권장하지 않는 상태</span></td>
+                    <td>없음 <span class="mm-sm">(빈칸)</span></td>
+                    <td>있음 <span class="mm-sm">tax@A.com</span></td>
+                    <td><b>tax@A.com</b></td>
+                    <td>빈칸</td>
+                    <td><span class="mm-chip g">1곳만</span><span class="mm-sm">R열이 비는 것을 막기 위한 안전장치</span></td>
+                  </tr>
+                  <tr>
+                    <td class="n">4</td>
+                    <td class="k">CASE 4</td>
+                    <td>없음 <span class="mm-sm">(빈칸)</span></td>
+                    <td>없음 <span class="mm-sm">(빈칸)</span></td>
+                    <td>빈칸</td>
+                    <td>빈칸</td>
+                    <td><span class="mm-chip y">메일 발송 없음</span><span class="mm-sm">국세청 전송만</span></td>
+                  </tr>
+                  <tr>
+                    <td class="n">5</td>
+                    <td class="k">CASE 5<br><span class="mm-sm">예외 · 같은 주소</span></td>
+                    <td>있음 <span class="mm-sm">same@A.com</span></td>
+                    <td>있음 <span class="mm-sm">same@A.com</span></td>
+                    <td><b>same@A.com</b></td>
+                    <td>빈칸</td>
+                    <td><span class="mm-chip g">1곳만</span><span class="mm-sm">같은 주소 중복 발송 방지</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mm-h3">어디에 적용되나 (적용 지점)</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:40px">No.</th><th style="width:210px">자동화</th><th style="width:230px">적용되는 순간</th><th>적용 범위</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">세금계산서 컨트롤타워</td><td>[3 최종 확정 + 시트 기록] · [🔄 재반영] · 2단계 엑셀초안</td><td>세 경로가 같은 함수(<b>buildHtsRow_</b>)를 쓰므로 결과가 항상 동일합니다.</td></tr>
+                  <tr><td class="n">2</td><td class="k">홈택스 엑셀양식 자동화</td><td>트리거/수동 실행으로 「엑셀업로드양식」 시트를 채울 때</td><td><b>R열·S열만</b> 동일 규칙 적용</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mm-h3">바뀌지 않는 것 (안심 체크)</div>
+            <ul class="mm-ul">
+              <li>거래명세표·거래처 원장 등 다른 메일 발송은 계속 <b>“이메일” 주소만</b> 사용합니다. <span class="mm-sm">(해당 코드는 건드리지 않았습니다)</span></li>
+              <li>노션 세금계산서 DB에 기록되는 <b>이메일·이메일 2</b> 속성값은 예전과 똑같이 저장됩니다. <span class="mm-sm">(표시만 위 규칙으로 바뀜)</span></li>
+              <li>수량·금액·공급가액·세액·발행률·차액 계산은 하나도 바뀌지 않습니다. 이메일은 <b>R·S 두 칸만</b> 건드립니다.</li>
+              <li>거래처 DB에 <b>이메일 2</b>를 입력하지 않은 거래처는 <b>CASE 2</b>로 처리되어 지금과 100% 동일하게 동작합니다.</li>
+            </ul>
+
+            <div class="mm-note w">
+              <span class="nt">⚠️ 홈택스에서 두 곳으로 보내려면</span>
+              두 칸이 <b>모두 채워져 있어야</b> 합니다. R열만 채우고 S열이 비면 1곳으로만 발송됩니다. 어떤 거래처가 실제로 어느 CASE인지 확인하려면 <b>[3 최종 확정]</b> 전에 <b>2단계 엑셀초안</b>으로 R·S열을 먼저 확인하세요.
+            </div>
+            <div class="mm-note o">
+              <span class="nt">✅ 정리</span>
+              이메일 2가 있으면 → <b>R열=이메일 2, S열=이메일</b> (두 곳 발송). 이메일 2가 없으면 → <b>R열=이메일, S열=빈칸</b> (한 곳 발송 · 기존과 동일).
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 12 ================= -->
+        <section class="mm-card" id="mm12">
+          <div class="mm-ch">
+            <div class="mm-num">12</div>
+            <h3 class="mm-title">복수 사업자번호 예외적 시트 등록/적용</h3>
+            <span class="mm-tag">노션 DB는 그대로</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <p class="mm-p">어떤 거래처가 사업자번호를 <b>2개 이상</b> 가지고 있어서, 노션 거래처 DB에 등록되지 않은 다른 사업자번호로 세금계산서를 발행해야 할 때 쓰는 방법입니다.</p>
+            <ol class="mm-ol">
+              <li><b>[E 예외 처리]</b> 화면을 맨 아래로 내리면 <b>🔧 복수 사업자번호 수동 교체</b> 패널이 있습니다.</li>
+              <li>거래처명(예: 한맥상사)과 <b>새 사업자번호 10자리</b>를 적습니다. 상호·대표자·주소는 필요하면 적습니다(빈칸이면 주소는 빈칸으로 기록).</li>
+              <li>적용월에 <b>YYYY-MM</b>(예: 2026-12)을 적으면 그 달에만 바뀌고, <b>빈칸</b>으로 두면 매달 바뀝니다.</li>
+              <li><b>[🔧 수동 교체 등록]</b> → 확인 창에서 <b>[등록]</b> → 끝! <span class="mm-sm">(노션 거래처 DB·세금계산서 DB는 절대 바뀌지 않습니다)</span></li>
+              <li>그다음 평소처럼 <b>[3 최종 확정 + 시트 기록]</b> 또는 <b>[🔄 재반영]</b>을 누르면, 그 순간 홈택스 엑셀업로드양식의 <b>거래처명·사업자번호(상호·대표자·주소)만</b> 새 값으로 기록되고, <b>실행로그 시트</b>에 "누가 언제 어디를 바꿨는지" 자동 기록됩니다.</li>
+            </ol>
+            <div class="mm-note i">
+              <span class="nt">수량·금액·발행률·차액 계산은 하나도 바뀌지 않습니다</span>
+              등록한 교체를 없애려면 <b>[📋 수동 교체 목록]</b>에서 <b>[해제]</b>를 누르면 원래대로 돌아갑니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 13 ================= -->
+        <section class="mm-card" id="mm13">
+          <div class="mm-ch">
+            <div class="mm-num">13</div>
+            <h3 class="mm-title">일괄 세금계산서 처리 절차 <span class="mm-sm">(예: 한맥상사)</span></h3>
+            <span class="mm-tag">몰아서 발행</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-note i">
+              <span class="nt">예시 상황</span>
+              한맥상사는 <b>고정 거래처</b>(매월 거래처 전체 제외)라서 이번 달 <b>80박스 10,000,000원</b>이 등록 예외 리스트에서 <b>발행률 0%</b>로 빠져 있는데, 갑자기 "지난달 분까지 합쳐서 <b>130박스 16,250,000원</b>짜리 세금계산서를 한 장에 발행해 달라"고 요청했습니다.
+            </div>
+            <div class="mm-note w">
+              <span class="nt">원리 (왜 이렇게 하는지)</span>
+              "거래처 전체 제외"이 무조건 먼저 적용되는 규칙(<b>우선순위 1위</b>)이 있어서, 제외가 살아 있는 한 어떤 발행값도 반영되지 않습니다. 그래서 <b>① 이번 달 제외를 취소 → ② ③ 거래처 수정발행에 총 수량 130 / 총액 16,250,000 입력</b>하는 순서입니다. 금액이 출고금액보다 커도(몰아서 발행) 이 시스템은 애초에 그 계산을 지원하며, <b>차액 검증도 0으로 정확히 맞습니다.</b>
+            </div>
+
+            <div class="mm-h3">진행 순서 5단계</div>
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:70px">단계</th><th style="width:190px">할 일</th><th>내용</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">이번 달 제외 취소</td><td><b>[E 예외 처리]</b> → <b>📋 등록 예외 리스트</b>에서 이번 달 <b>한맥상사 · ② 거래처 전체 제외</b> 행의 <b>[취소]</b>를 누릅니다. <span class="mm-sm">(📌 고정 거래처 목록에서 없어지지 않으니 겁낼 필요 없습니다. 다음 달에도 그대로 남습니다.)</span></td></tr>
+                  <tr><td class="n">2</td><td class="k">발행값 등록</td><td>같은 화면의 <b>① 계산서 수정발행</b> 패널에서 거래처 <b>한맥상사</b> 선택 → 유형 <b>③ 거래처 수정발행(수량/금액/비율)</b> → <b>발행수량 130</b>, <b>발행금액 16,250,000</b> 입력 → <b>[예외 등록]</b>.</td></tr>
+                  <tr><td class="n">3</td><td class="k">사업자번호가 다르다면</td><td>이번에 발행할 한맥상사가 다른 사업자번호라면, 매뉴얼 <b>12번</b> 방법으로 <b>🔧 수동 교체</b>를 등록해 둡니다. <span class="mm-sm">(같은 번호면 이 단계는 건너뜁니다.)</span></td></tr>
+                  <tr><td class="n">4</td><td class="k">최종 반영</td><td><b>[3 최종 확정 + 시트 기록]</b> 또는 <b>[🔄 재반영]</b>을 누릅니다. 홈택스 엑셀업로드양식에 한맥상사 <b>130박스 16,250,000원(발행률 162.5%)</b>가 기록되고, <b>실행로그</b>에 이력이 남습니다.</td></tr>
+                  <tr><td class="n">5</td><td class="k">다음 달 복구(자동)</td><td>다음 달에는 한맥상사가 다시 <b>고정 거래처 후보</b>로 돌아옵니다. 예외가 필요하면 <b>[📌 예외발행 거래처]</b>에서 <b>[고정 예외 등록]</b>만 누르면 됩니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mm-note r">
+              <span class="nt">⚠️ 주의 — 금액을 헷갈리지 마세요</span>
+              2단계에서 발행금액은 "이번 달 출고분 10,000,000원"이 아니라 <b>"합산 총액 16,250,000원"</b>을 적습니다. <b>③ 거래처 수정발행</b>은 입력한 금액으로 <b>총액을 통째로 바꾸는</b> 방식이기 때문입니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 14 ================= -->
+        <section class="mm-card" id="mm14">
+          <div class="mm-ch">
+            <div class="mm-num">14</div>
+            <h3 class="mm-title">기타 버튼들 설명</h3>
+            <span class="mm-tag">새로고침 · 고정 예외 · 등록 리스트</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-h3">1) ① 새로고침 / 재반영</div>
+            <ul class="mm-ul">
+              <li>상단 <b>[🔄 전체 새로고침]</b> 및 각 세션 <b>[🔄 새로고침]</b> 버튼 : 세션 결과와 예외리스트를 다시 불러옵니다(집계월 유지).</li>
+              <li>예외 리스트 관리 버튼이 <b>[취소] → [재반영]</b>으로 바뀌었습니다. <b>[재반영]</b>은 예외를 하나도 바꾸지 않고 최종 계산을 다시 실행해 엑셀양식에 다시 기록합니다. 항목별 <b>[취소]</b> 버튼은 그대로 남아 있습니다.</li>
+              <li>고정 거래처는 <b>서버 설정에 영구 저장</b>되므로 새로고침/재접속/집계월 변경과 무관하게 유지됩니다.</li>
+            </ul>
+
+            <div class="mm-h3">2) 📌 고정 예외 등록 버튼 — 이제 진짜로 그 달 예외가 만들어집니다</div>
+            <ul class="mm-ul">
+              <li>버튼을 누르면 <b>① 고정 거래처로 영구 저장</b> + <b>② 이번 집계월에 “② 거래처 전체 제외” 예외를 실제로 등록</b> — 두 가지를 한 번에 합니다.</li>
+              <li><b>안전장치</b> : 같은 달에 이미 “거래처 전체 제외”가 등록되어 있으면 두 번 만들지 않고 <b>“이미 등록됨”</b>이라고 알려줍니다. <span class="mm-sm">(중복 예외로 숫자가 두 번 빠지는 사고 방지)</span></li>
+              <li><b>눌렀을 때 결과</b> : 목록의 “이번 달 상태”가 <b>[이번 달 미등록] → [이번 달 등록 완료]</b>로 바뀌고, <b>[고정 예외 등록]</b> 버튼이 사라집니다(할 일이 끝났으므로). 그리고 E 리스트의 발행박스가 <b>0</b>으로, 차액이 <b>출고 전체</b>로 즉시 다시 계산됩니다.</li>
+              <li><b>되돌리기</b> : <b>[고정 해제]</b>는 “앞으로 자동으로 뜨지 않게” 목록에서 빼는 것이고, 이미 등록된 이번 달 예외는 그대로 남습니다(기존 동작 그대로). 이번 달 예외를 취소하려면 등록 예외 리스트의 <b>[취소]</b>를 누르면 됩니다.</li>
+            </ul>
+
+            <div class="mm-h3">3) 📋 등록 예외 리스트</div>
+            <ul class="mm-ul">
+              <li>리스트는 3단계와 <b>“똑같은 함수”</b>(거래처 묶기 + 예외 적용)로 매번 새로 계산합니다. 즉 리스트를 그릴 때마다 시트에 들어갈 값을 미리 계산해서 보여줍니다.</li>
+              <li>따라서 <b>① 예외 등록 직후 ② 예외 취소 직후 ③ 보류→귀속월 발행 처리 직후 ④ 최종 확정+시트 기록 직후 ⑤ 새로고침을 누를 때</b> — 이 다섯 순간에 리스트 숫자가 항상 지금 시점으로 다시 계산됩니다.</li>
+              <li><b>화면 표시</b> : 리스트 맨 위에 <b>“실시간 · 2026-10-31 14:22:03”</b> 처럼 서버가 계산을 끝낸 시각이 찍힙니다. 이 시각이 바뀌면 숫자도 새로 계산된 것입니다.</li>
+              <li><b>새로고침 버튼</b> : <b>[🔄 새로고침]</b>을 누르면 서버에서 거래처·예외·보류·3단계를 전부 다시 읽습니다. 예전에는 화면에 이미 있는 값을 그대로 다시 그려서 안 바뀌는 것처럼 보였습니다.</li>
+              <li><b>[④ 예외 리스트 보기]</b> 창에도 <b>[🔄 새로고침]</b>을 넣었습니다. 누르면 그 창이 “지금 시점”으로 다시 열립니다.</li>
+              <li><b>중요</b> : 리스트의 <b>[✎ 수정]</b>을 눌러 값을 불러온 뒤 <b>[예외 등록]</b>을 눌러야 그 달에 실제로 반영됩니다. 리스트는 <b>“지금 상태를 보여주는 거울”</b>일 뿐입니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= 15 ================= -->
+        <section class="mm-card" id="mm15">
+          <div class="mm-ch">
+            <div class="mm-num">15</div>
+            <h3 class="mm-title">자주 묻는 질문</h3>
+            <span class="mm-tag">FAQ 13</span>
+            <button class="mm-up" type="button" data-mm-top="1">▲ 목차</button>
+          </div>
+          <div class="mm-cb">
+            <div class="mm-tbwrap">
+              <table class="mm-tb">
+                <thead><tr><th data-no="1" style="width:40px">No.</th><th style="width:250px">질문</th><th>답</th></tr></thead>
+                <tbody>
+                  <tr><td class="n">1</td><td class="k">⑤ 100% 복구를 눌렀는데 발행률이 그대로예요</td><td>다른 달의 활성 예외가 남아 있을 가능성이 큽니다. 확인창에서 <b>[확인]</b>을 눌러 「다른 달 포함」으로 다시 실행하거나, <b>🔍 예외 이력 진단</b>에서 <b>붉은 행</b>을 확인하세요.</td></tr>
+                  <tr><td class="n">2</td><td class="k">🧹 이전 예외 지우기로 📌 고정 거래처도 지워지나요?</td><td><b>아니요.</b> 고정 거래처의 「거래처 전체 제외 / 고정 거래처」 행은 <b>항상 보존</b>됩니다. 매달 자동 제외되어야 하는 정상 설정이기 때문입니다.</td></tr>
+                  <tr><td class="n">3</td><td class="k">보류 해소 이력·정산 이력도 지워지나요?</td><td><b>아니요.</b> 상태 <b>「해소」</b> 행과 <b>CARRY_ISSUE</b>(보류분 귀속 발행) 행은 두 버튼 모두 <b>절대 건드리지 않습니다.</b></td></tr>
+                  <tr><td class="n">4</td><td class="k">실수로 지웠어요. 되돌릴 수 있나요?</td><td><b>됩니다.</b> 삭제가 아니라 상태를 <b>「취소」</b>로 바꾼 것이라, 예외조정 시트에서 해당 행의 <b>상태 셀을 「활성」</b>으로 고치면 원래대로 돌아옵니다.</td></tr>
+                  <tr><td class="n">5</td><td class="k">③ 거래처 수정발행·④ 기발행완료 같은 예외도 지워지나요?</td><td><b>🧹는 전부 취소</b>합니다(고정 거래처 제외행·정산 이력 제외). <b>⑤는 한 업체의 활성 예외를 전부 취소</b>합니다. 어느 쪽이든 원하는 업체·항목만 되살리려면 <b>🔍 진단</b>으로 <b>어떤 행이 막고 있는지</b> 먼저 확인하세요.</td></tr>
+                  <tr><td class="n">6</td><td class="k">두 버튼을 눌러도 엑셀 시트 숫자가 그대로예요</td><td><b>정상입니다.</b> 예외는 계산 재료일 뿐이라, <b>[2 엑셀 초안]</b> 또는 <b>[3 최종 발행]</b>을 다시 실행해야 시트에 반영됩니다.</td></tr>
+                  <tr><td class="n">7</td><td class="k">L열 정정 때문에 지난달 발행분이 바뀌나요?</td><td><b>아니요.</b> 이미 홈택스에 올린 발행분과 지난달 시트는 그대로입니다. <b>다음 실행분부터</b> L열에 들어갑니다.</td></tr>
+                  <tr><td class="n">8</td><td class="k">예외발행 거래처에 넣으면 이번 달 발행에서 자동으로 빠지나요?</td><td><b>아니요.</b> 표시만 됩니다. 실제 제외는 <b>[E 예외 처리]</b>에서 유형 <b>②</b>로 직접 등록해야 합니다. 이중 안전장치입니다.</td></tr>
+                  <tr><td class="n">9</td><td class="k">고정 거래처와 예외발행 거래처가 겹치면?</td><td>서로 <b>다른 목록</b>입니다. 고정 거래처는 “매달 자동으로 제외 후보에 뜨는 목록”, 예외발행 거래처는 “주의 표시 명단”입니다. 겹쳐도 계산이 두 번 되지 않습니다.</td></tr>
+                  <tr><td class="n">10</td><td class="k">발행비율을 2/3로 넣었는데 16박스로 나옵니다.</td><td><b>정상입니다.</b> 25 × 2/3 = <b>16.67</b> 이고 소수점 아래는 버립니다(자연수 아랫값).</td></tr>
+                  <tr><td class="n">11</td><td class="k">[① 패널에 채우기]를 누르면 바로 발행되나요?</td><td><b>아니요.</b> 값만 채워집니다. 확인·수정 후 <b>[예외 등록]</b>을 눌러야 반영됩니다.</td></tr>
+                  <tr><td class="n">12</td><td class="k">지난달 보류 건은?</td><td><b>[E 예외 처리]</b> → <b>[보류 통합 관리]</b>에서 실제 발행 금액을 넣으면 이번 달 엑셀에 포함되고 지난달 발행률도 함께 갱신됩니다.</td></tr>
+                  <tr><td class="n">13</td><td class="k">전체 새로고침을 누르면 예외가 지워지나요?</td><td><b>아니요.</b> 예외·고정거래처·예외발행 거래처 명단은 모두 유지됩니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 기존 서버 매뉴얼이 붙던 자리 — 화면에는 보이지 않게 숨겨 둡니다(구 스크립트 오류 방지) -->
+        <div id="manualBody" hidden></div>
+
+        <div class="mm-foot">
+          <b>시간 제한으로 끊기는 문제</b>는 v9.9에서 <b>브라우저가 자동으로 이어서 호출</b>하는 방식으로 바뀌었습니다.
+          1단계를 누른 뒤 창을 닫지 마세요(닫아도 서버 트리거가 이어받습니다). 남은 건이 0이 될 때까지 자동 반복됩니다.
+        </div>
+
       </div>
     </div>
   </section>
+
+  <script>
+  /* =========================================================================
+     [Manual v2] 목차 이동 · 맨 위로 — 매뉴얼 전용 동작만 담당합니다.
+     ========================================================================= */
+  (function () {
+    'use strict';
+    var ns = document.getElementById('manualSec');
+    if (!ns) return;
+
+    function scrollTarget(el) {
+      if (!el) return;
+      ns.scrollTo({ top: Math.max(0, el.offsetTop - 70), behavior: 'smooth' });
+    }
+
+    ns.addEventListener('click', function (ev) {
+      var go = ev.target.closest ? ev.target.closest('[data-mm-go]') : null;
+      if (go) {
+        ev.preventDefault();
+        var t = document.getElementById(go.getAttribute('data-mm-go'));
+        scrollTarget(t);
+        return;
+      }
+      var top = ev.target.closest ? ev.target.closest('[data-mm-top]') : null;
+      if (top) {
+        ev.preventDefault();
+        var toc = document.getElementById('mmToc');
+        scrollTarget(toc);
+      }
+    });
+  })();
+  </script>
 
   <div id="flow"></div>
 
@@ -3294,6 +4133,7 @@ loadExceptions(true);
 })();
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
